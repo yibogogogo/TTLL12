@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [ -d "${ROOT}/.Rlib" ]; then
+  export R_LIBS_USER="${ROOT}/.Rlib${R_LIBS_USER:+:${R_LIBS_USER}}"
+fi
+Rscript "${ROOT}/scripts/01_prepare_gse39754.R" "${ROOT}"
+Rscript "${ROOT}/scripts/02_diff_limma_gse39754.R" "${ROOT}"
+Rscript "${ROOT}/scripts/03_volcano_gse39754.R" "${ROOT}"
+Rscript "${ROOT}/scripts/04_prepare_gep.R" "${ROOT}"
+Rscript "${ROOT}/scripts/05_boxplot_ttll12_gse39754_gep.R" "${ROOT}"

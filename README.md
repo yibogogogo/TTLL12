@@ -1,9 +1,10 @@
-# TTLL12 — GSE39754 differential expression
+# TTLL12 — GSE39754 differential expression and TTLL12 boxplots
 
 Re-analysis of TTLL12 expression in multiple myeloma (MM) versus healthy
 donor plasma cells from GEO dataset **GSE39754**. Current repository scope:
-differential expression (limma) and the volcano plot. Additional figures and
-analyses will be added later.
+differential expression (limma), the volcano plot, and the TTLL12 boxplot
+in GSE39754 plus the GEP cohort. Additional figures and analyses will be
+added later.
 
 ## Key result
 
@@ -19,6 +20,11 @@ Dataset: 176 CD138-purified bone marrow plasma cells from GSE39754
 
 Across all 17,804 tested genes: 11,902 have adj.P.Val < 0.05;
 3,067 have adj.P.Val < 0.05 and |logFC| > 1 (2,034 up, 1,033 down).
+
+Boxplots (Welch two-sample t-test on log2 expression, stars: ** p < 0.01):
+
+- GSE39754: CON (n = 6) median 6.59 vs MM (n = 170) median 9.05, p = 0.0043
+- GEP: HD (n = 22) median 9.40 vs MM (n = 414) median 9.73, p = 0.0018
 
 ## Pipeline
 
@@ -37,22 +43,36 @@ Everything was re-implemented as a small, reproducible R pipeline:
 3. **`scripts/03_volcano_gse39754.R`**
    - Volcano plot with thresholds |logFC| > 1 and adj.P.Val < 0.05.
    - TTLL12 highlighted and labeled.
+4. **`scripts/04_prepare_gep.R`**
+   - Reads the two GEP matrices (HD/MGUS/SMM and MM; local, not committed),
+     splits ` /// ` multi-gene rows, averages duplicate symbols, merges the
+     two matrices (21,205 symbols × 492 samples), and extracts TTLL12 as
+     `log2(intensity + 1)` (no extra normalization, matching the original
+     saved GEP vector to < 6e-8).
+5. **`scripts/05_boxplot_ttll12_gse39754_gep.R`**
+   - Two-panel boxplot: GSE39754 (CON vs MM) and GEP (HD vs MM), with
+     jittered points, n labels, Welch t-test significance brackets.
+   - Statistics exported to `results/tables/ttll12_boxplot_stats.tsv`.
 
 The processed matrix (17,804 × 176) and the 11,902-gene limma result match
 the original local analysis to floating-point precision
 (max |Δ logFC| < 1e-13), confirming the reconstruction is faithful.
+The reconstructed GEP matrix (21,205 × 492) matches the original merged
+matrix to < 2e-11, and the TTLL12 vector matches the original log2 vector
+to < 6e-8.
 
-See `docs/methods_gse39754.md` for details and `data/README.md` for inputs.
+See `docs/methods_gse39754.md` and `docs/methods_boxplot_gse39754_gep.md`
+for details and `data/README.md` for inputs.
 
 ## Repository layout
 
 ```
-scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano)
+scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano; 04 GEP -> 05 boxplot)
 docs/       methods notes
 data/       raw/processed placeholders (data are git-ignored)
 results/
   tables/   limma result tables (.tsv.gz)
-  figures/  gse39754_volcano.pdf / .png
+  figures/  gse39754_volcano.*, ttll12_boxplot_gse39754_gep.*
 env/        input checksums, session info
 ```
 
@@ -79,7 +99,8 @@ From the repository root:
 
 ```bash
 export TTLL12_GPL_FILE=/path/to/GPL5175-3188.txt   # not committed (large)
-bash scripts/run_gse39754.sh
+export TTLL12_GEP_DIR=/path/to/gep                  # not committed (large)
+bash scripts/run_all.sh
 ```
 
 or run the three scripts individually:
@@ -88,6 +109,8 @@ or run the three scripts individually:
 Rscript scripts/01_prepare_gse39754.R .
 Rscript scripts/02_diff_limma_gse39754.R .
 Rscript scripts/03_volcano_gse39754.R .
+Rscript scripts/04_prepare_gep.R .
+Rscript scripts/05_boxplot_ttll12_gse39754_gep.R .
 ```
 
 `scripts/01_prepare_gse39754.R` downloads the GSE39754 series matrix through
@@ -102,14 +125,21 @@ Rscript scripts/03_volcano_gse39754.R .
 | `results/tables/gse39754_limma_adjp005.tsv.gz` | 11,902 genes, adj.P.Val < 0.05 |
 | `results/tables/gse39754_limma_adjp005_lfc1.tsv.gz` | 3,067 genes, adj.P.Val < 0.05 & \|logFC\| > 1 |
 | `results/tables/gse39754_ttll12_stats.tsv` | TTLL12 row |
+| `results/tables/ttll12_boxplot_stats.tsv` | boxplot Welch t-test statistics |
 | `results/figures/gse39754_volcano.pdf` | vector figure |
 | `results/figures/gse39754_volcano.png` | 300 dpi raster figure |
+| `results/figures/ttll12_boxplot_gse39754_gep.pdf` | two-panel boxplot (vector) |
+| `results/figures/ttll12_boxplot_gse39754_gep.png` | two-panel boxplot (300 dpi) |
 
 ## Notes and limitations
 
 - Raw expression data and the GPL5175 annotation table are not committed.
   The pipeline pulls GSE39754 via `GEOquery`; supply the GPL5175 text
   annotation via `TTLL12_GPL_FILE` (see `data/README.md`).
+- GEP raw matrices are local files and are not committed; supply them via
+  `TTLL12_GEP_DIR` (see `data/README.md`). GEP TTLL12 values use
+  `log2(intensity + 1)` without additional normalization, as in the
+  original saved `log2data_GEP_TTLL12only_ready2compare.Rdata`.
 - The healthy-donor group is small (n = 6) compared with MM (n = 170);
   results are observational group comparisons, not causal claims.
 - Significance uses BH-adjusted P < 0.05; the volcano plot additionally uses
