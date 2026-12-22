@@ -36,6 +36,11 @@ this repository. Curated derived tables under `data/curated/` are committed
 | `data/curated/aag_gene_set.tsv` | 3,284 amino-acid-related genes (AAGs), column `gene` |
 | `data/curated/gse39754_deg_lfc2.tsv` | 402 GSE39754 DEGs from the original lfc2 set, with limma statistics |
 | `data/curated/gse39754_aag_deg_overlap.tsv` | 65 DEGs overlapping AAGs, with limma statistics |
+| `data/curated/gse24080_dataset1_mime1_input.tsv` | 559 GSE24080 Dataset1 samples: `ID`, `OS.time`, `OS`, 63 candidate genes |
+| `data/curated/mime1_gse24080_candidate_genes.tsv` | 65 candidate genes with `in_gse24080_dataset1` flag |
+| `data/curated/mime1_gse24080_feature_screen.tsv` | 156 method-gene rows from `res.feature.all` (18 methods, 9 genes) |
+| `data/curated/mime1_gse24080_method_summary.tsv` | per-method selected gene counts and genes |
+| `data/curated/mime1_gse24080_top9_genes.tsv` | top-9 genes and selection frequencies (18 or 16 methods) |
 
 The curated GEP table is derived data (multi-gene rows split, duplicate
 symbols averaged, MM restricted to the 414-sample set after excluding the
@@ -45,6 +50,11 @@ matrix, and the GPL5175 annotation file are not committed.
 Venn inputs and provenance are documented in
 `docs/methods_venn_deg_aag.md` (AAGs = 3,284 genes from the original
 `fullgenelist.Rdata`; the 402 DEGs match the original lfc2 result).
+
+Mime1 inputs and provenance are documented in
+`docs/methods_mime1_gse24080.md`: the 9-gene figure uses **GSE24080
+Dataset1 (559 samples)**, not GSE136337; the curated input contains the
+63 candidate genes present in that matrix.
 
 ## Generated (ignored by git)
 

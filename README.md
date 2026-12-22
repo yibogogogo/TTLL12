@@ -31,6 +31,12 @@ Boxplots (Welch two-sample t-test on log2 expression, stars: ** p < 0.01):
 - Venn (GSE39754 DEGs vs AAGs): 337 DEGs only, **65 overlapping**
   (including TTLL12), 3,219 AAGs only (9.3% / 1.8% / 88.9% of the 3,621
   gene union)
+- Mime1 feature screening (GSE24080 Dataset1, 559 samples, 18 ML methods,
+  65 DEG∩AAG candidates): **9 selected genes**; 6 selected by all 18
+  methods (KLHL20, NOD2, PIAS3, SH3BP2, SLC24A3, TTLL12) and 3 by 16
+  methods (BIRC3, PPA1, SUMO1). The 9-gene figure corresponds to
+  `res.feature.all` (GSE24080), not GSE136337 (whose saved result has only
+  4 genes).
 
 ## Pipeline
 
@@ -66,6 +72,15 @@ Everything was re-implemented as a small, reproducible R pipeline:
 7. **`scripts/07_venn_deg_aag.R`**
    - Venn diagram of the 402 GSE39754 DEGs (lfc2 set) and 3,284 AAGs.
    - Counts exported to `results/tables/venn_gse39754_deg_aag_counts.tsv`.
+8. **`scripts/08_mime1_gse24080_screen.R`** (optional; requires Mime1)
+   - Re-runs `Mime1::ML.Corefeature.Prog.Screen` on the curated GSE24080
+     Dataset1 input (63 genes present of 65 candidates; mode "all",
+     nodesize = 5, seed = 5201314).
+   - The curated result was imported from the original saved workspace.
+9. **`scripts/09_plot_mime1_gse24080.R`**
+   - Reproduces the combined figure: UpSet plot of the 18 ML methods
+     (left) + frequency of top 9 selected genes (right).
+   - Statistics exported to `results/tables/mime1_gse24080_*.tsv`.
 
 The processed matrix (17,804 × 176) and the 11,902-gene limma result match
 the original local analysis to floating-point precision
@@ -75,20 +90,22 @@ matrix to < 2e-11, and the TTLL12 vector matches the original log2 vector
 to < 6e-8.
 
 See `docs/methods_gse39754.md`, `docs/methods_boxplot_gse39754_gep.md`,
-`docs/methods_boxplot_gep_stage.md`, and `docs/methods_venn_deg_aag.md`
+`docs/methods_boxplot_gep_stage.md`, `docs/methods_venn_deg_aag.md`, and
+`docs/methods_mime1_gse24080.md`
 for details and `data/README.md` for inputs.
 
 ## Repository layout
 
 ```
 scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano; 04 GEP -> 05/06 boxplots;
-            07 Venn DEGs vs AAGs)
+            07 Venn DEGs vs AAGs; 08 Mime1 re-run (optional) -> 09 Mime1 figure)
 docs/       methods notes
 data/       raw/processed git-ignored; curated/ derived tables committed
 results/
   tables/   limma result tables (.tsv.gz)
   figures/  gse39754_volcano.*, ttll12_boxplot_gse39754_gep.*,
-            ttll12_boxplot_gep_stage.*
+            ttll12_boxplot_gep_stage.*, venn_gse39754_deg_aag.*,
+            mime1_gse24080_feature_selection.*
 env/        input checksums, session info
 ```
 
@@ -100,6 +117,8 @@ R (>= 4.2) with:
 - `limma` (Bioconductor)
 - `stringr`
 - `ggplot2`, `ggrepel`, `dplyr`
+- `ggvenn` (Venn figure), `UpSetR`, `DOSE`, `patchwork`, `png` (Mime1 figure)
+- `Mime1` (optional, only for `scripts/08_mime1_gse24080_screen.R`)
 
 Example installation:
 
@@ -129,6 +148,7 @@ Rscript scripts/04_prepare_gep.R .
 Rscript scripts/05_boxplot_ttll12_gse39754_gep.R .
 Rscript scripts/06_boxplot_gep_stage.R .
 Rscript scripts/07_venn_deg_aag.R .
+Rscript scripts/09_plot_mime1_gse24080.R .
 ```
 
 `scripts/01_prepare_gse39754.R` downloads the GSE39754 series matrix through
@@ -154,6 +174,10 @@ Rscript scripts/07_venn_deg_aag.R .
 | `results/tables/venn_gse39754_deg_aag_counts.tsv` | Venn region counts and percentages |
 | `results/figures/venn_gse39754_deg_aag.pdf` | DEG/AAG Venn diagram (vector) |
 | `results/figures/venn_gse39754_deg_aag.png` | DEG/AAG Venn diagram (300 dpi) |
+| `results/tables/mime1_gse24080_gene_frequency.tsv` | 9 selected genes and selection frequency |
+| `results/tables/mime1_gse24080_pattern_summary.tsv` | shared-selection patterns (6 genes × 18 methods; 3 × 16) |
+| `results/figures/mime1_gse24080_feature_selection.pdf` | Mime1 feature-selection figure |
+| `results/figures/mime1_gse24080_feature_selection.png` | Mime1 feature-selection figure (300 dpi) |
 
 ## Notes and limitations
 
