@@ -38,13 +38,14 @@ gse_df <- data.frame(
   expression = as.numeric(gse["TTLL12", ])
 )
 
-gep <- read.delim(file.path(in_dir, "gep_ttll12_log2.tsv"),
+gep <- read.delim(file.path(root, "data", "curated", "gep_ttll12_expression.tsv"),
                   check.names = FALSE, stringsAsFactors = FALSE)
+if (!"ttll12_log2" %in% names(gep)) stop("Missing ttll12_log2 column in curated GEP data.")
 gep_df <- gep[gep$group %in% c("HD", "MM"), ]
 gep_df <- data.frame(
   panel = "GEP",
   group = factor(gep_df$group, levels = c("HD", "MM")),
-  expression = gep_df$expression
+  expression = gep_df$ttll12_log2
 )
 
 if (sum(gse_df$group == "CON") != 6 || sum(gse_df$group == "MM") != 170) {
@@ -113,6 +114,7 @@ make_panel <- function(df, test, title, show_y_title = TRUE) {
 test_gse <- test_panel(gse_df)
 test_gep <- test_panel(gep_df)
 
+set.seed(123)
 p1 <- make_panel(gse_df, test_gse, "GSE39754", show_y_title = TRUE)
 p2 <- make_panel(gep_df, test_gep, "GEP", show_y_title = FALSE)
 combined <- (p1 | p2) + plot_layout(widths = c(1, 1.08))

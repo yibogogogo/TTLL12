@@ -17,8 +17,9 @@
 # workbook data文件/GEP.HD.MGUS.SMM.MM.TTLL12.xlsx, whose second sheet records
 # HD 22 / MGUS 44 / SMM 12 / MM (去除MY) 414.
 #
-# Output (data/processed/, ignored by git):
-#   - gep_ttll12_log2.tsv  columns: sample_id, group, expression
+# Output (data/curated/, committed; curated derived data, not raw public data):
+#   - gep_ttll12_expression.tsv  columns: sample_id, group,
+#     ttll12_intensity, ttll12_log2
 
 args <- commandArgs(trailingOnly = TRUE)
 root <- normalizePath(if (length(args) >= 1) args[1] else ".", mustWork = TRUE)
@@ -30,7 +31,7 @@ hd_csv <- Sys.getenv("TTLL12_GEP_HD_CSV",
                      file.path(in_dir, "GEP.HD.MGUS.SMfullexpr.csv"))
 mm_csv <- Sys.getenv("TTLL12_GEP_MM_CSV",
                      file.path(in_dir, "MM除去MY组fullexpr.csv"))
-out_dir <- file.path(root, "data", "processed")
+out_dir <- file.path(root, "data", "curated")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 for (f in c(hd_csv, mm_csv)) {
@@ -74,12 +75,18 @@ if (!identical(as.integer(tab[c("HD", "MGUS", "SMM", "MM")]), c(22L, 44L, 12L, 4
        paste(names(tab), tab, collapse = "; "))
 }
 
-out <- data.frame(sample_id = sample_id, group = group,
-                  expression = as.numeric(vals), stringsAsFactors = FALSE)
+out <- data.frame(
+  sample_id = sample_id,
+  group = group,
+  ttll12_intensity = as.numeric(expr["TTLL12", ]),
+  ttll12_log2 = as.numeric(vals),
+  stringsAsFactors = FALSE
+)
 
-write.table(out, file.path(out_dir, "gep_ttll12_log2.tsv"),
+out_file <- file.path(out_dir, "gep_ttll12_expression.tsv")
+write.table(out, out_file,
             sep = "\t", quote = FALSE, row.names = FALSE)
 
 message("GEP matrix: ", nrow(expr), " symbols x ", ncol(expr), " samples")
 message("Group sizes: ", paste(names(table(group)), table(group), collapse = "; "))
-message("Wrote ", file.path(out_dir, "gep_ttll12_log2.tsv"))
+message("Wrote ", out_file)

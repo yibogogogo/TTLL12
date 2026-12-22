@@ -26,12 +26,14 @@ tab_dir <- file.path(root, "results", "tables")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(tab_dir, recursive = TRUE, showWarnings = FALSE)
 
-gep <- read.delim(file.path(in_dir, "gep_ttll12_log2.tsv"),
+gep <- read.delim(file.path(root, "data", "curated", "gep_ttll12_expression.tsv"),
                   check.names = FALSE, stringsAsFactors = FALSE)
+if (!"ttll12_log2" %in% names(gep)) stop("Missing ttll12_log2 column in curated GEP data.")
 levels_stage <- c("HD", "MGUS", "SMM", "MM")
 if (!all(levels_stage %in% gep$group)) stop("Missing GEP disease-stage groups.")
 df <- gep[gep$group %in% levels_stage, ]
 df$group <- factor(df$group, levels = levels_stage)
+df$expression <- df$ttll12_log2
 stopifnot(identical(as.integer(table(df$group)), c(22L, 44L, 12L, 414L)))
 
 symnum_original <- function(p) {
@@ -89,6 +91,7 @@ bracket_layer <- function(i, j, y, label) {
   )
 }
 
+set.seed(123)
 p <- ggplot(df, aes(x = group, y = expression)) +
   geom_boxplot(aes(fill = group), width = 0.62, outlier.shape = NA,
                colour = "black", linewidth = 0.55) +

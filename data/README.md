@@ -1,6 +1,8 @@
 # Data
 
-Raw and intermediate data are **not** committed to this repository.
+Raw public-dataset files and intermediate matrices are **not** committed to
+this repository. Curated derived tables under `data/curated/` are committed
+(see below).
 
 ## Inputs
 
@@ -26,19 +28,30 @@ Raw and intermediate data are **not** committed to this repository.
      the 145-sample `MY` group; the excluded group is in the local file
      `data文件/MM.only.MY.csv` on the analysis disk)
 
+## Curated (committed)
+
+| File | Description |
+|---|---|
+| `data/curated/gep_ttll12_expression.tsv` | 492 GEP samples: `sample_id`, `group` (HD/MGUS/SMM/MM), `ttll12_intensity` (linear), `ttll12_log2` (`log2(intensity + 1)`) |
+
+The curated GEP table is derived data (multi-gene rows split, duplicate
+symbols averaged, MM restricted to the 414-sample set after excluding the
+145-sample MY group). Raw GEP full-expression matrices, the GSE39754 series
+matrix, and the GPL5175 annotation file are not committed.
+
 ## Generated (ignored by git)
 
 | File | Description |
 |---|---|
 | `data/processed/gse39754_symbol_log2.rds` | gene symbol x sample matrix, `log2(normalized + 1)` |
 | `data/processed/gse39754_sample_metadata.tsv` | sample ID, GEO accession, title, diagnosis, group |
-| `data/processed/gep_ttll12_log2.tsv` | GEP TTLL12 `log2(intensity + 1)`, sample ID, group |
 
 Provenance check: the original plotting workbook
 `data文件/GEP.HD.MGUS.SMM.MM.TTLL12.xlsx` (MD5
 `7330b549bf371d5c3bad450abae0f0e8`) records HD 22 / MGUS 44 / SMM 12 /
 MM (去除MY) 414 on its second sheet; its TTLL12 values after
-`log2(x + 1)` match the `gep_ttll12_log2.tsv` expression column to `< 6e-8`.
+`log2(x + 1)` match the `ttll12_log2` column of
+`data/curated/gep_ttll12_expression.tsv` to `< 6e-8`.
 
 Group labels (`CON` / `MM`) are parsed from the GEO `diagnosis:` field:
 6 healthy donors (`CON`) and 170 newly diagnosed multiple myeloma (`MM`).

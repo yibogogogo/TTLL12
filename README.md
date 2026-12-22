@@ -76,7 +76,7 @@ See `docs/methods_gse39754.md`, `docs/methods_boxplot_gse39754_gep.md`, and
 ```
 scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano; 04 GEP -> 05/06 boxplots)
 docs/       methods notes
-data/       raw/processed placeholders (data are git-ignored)
+data/       raw/processed git-ignored; curated/ derived tables committed
 results/
   tables/   limma result tables (.tsv.gz)
   figures/  gse39754_volcano.*, ttll12_boxplot_gse39754_gep.*,
