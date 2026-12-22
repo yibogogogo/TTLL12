@@ -45,6 +45,11 @@ Boxplots (Welch two-sample t-test on log2 expression, stars: ** p < 0.01):
   - GSE24080 OS: Low 330 / High 78, p = 0.0015, HR = 1.82 (1.25-2.64)
   - GSE136337 OS: Low 267 / High 159, p = 0.0027, HR = 1.55 (1.16-2.08)
   - MMRF OS: Low 283 / High 481, p = 0.0056, HR = 1.64 (1.15-2.34)
+- GSVA (GSE136337, TTLL12 High vs Low, 16,213 GO terms): 17 selected
+  pathways in 6 modules are all significant (limma BH adj.P < 0.001);
+  ribosome biogenesis, de novo IMP/AMP synthesis, CCT/TriC chaperonin and
+  Cajal-body RNP localization are higher in High; ER protein folding,
+  UPR-ERAD and autophagy are lower in High.
 
 ## Pipeline
 
@@ -99,6 +104,12 @@ Everything was re-implemented as a small, reproducible R pipeline:
 12. **`scripts/12_plot_survival_curves.R`**
     - Individual Kaplan-Meier figures for GSE136337 PFS, GSE24080 EFS,
       GSE24080 OS, GSE136337 OS and MMRF OS (log-rank p + Cox HR).
+13. **`scripts/13_prepare_gsva_data.R`**
+    - Rebuilds the limma table from the saved GSVA score matrix and exports
+      curated scores/stats for the 17 selected pathways.
+14. **`scripts/14_plot_gsva_pathway_barplot.R`**
+    - High-Low GSVA score difference bar plot with 95% CI error bars,
+      6 grouped pathway modules and significance stars.
 
 The processed matrix (17,804 × 176) and the 11,902-gene limma result match
 the original local analysis to floating-point precision
@@ -111,7 +122,7 @@ See `docs/methods_gse39754.md`, `docs/methods_boxplot_gse39754_gep.md`,
 `docs/methods_boxplot_gep_stage.md`, `docs/methods_venn_deg_aag.md`, and
 `docs/methods_mime1_gse24080.md`, and
 `docs/methods_heatmap_gse39754_selected_genes.md`, and
-`docs/methods_survival_ttll12.md`
+`docs/methods_survival_ttll12.md`, and `docs/methods_gsva_ttll12.md`
 for details and `data/README.md` for inputs.
 
 ## Repository layout
@@ -119,7 +130,8 @@ for details and `data/README.md` for inputs.
 ```
 scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano; 04 GEP -> 05/06 boxplots;
             07 Venn DEGs vs AAGs; 08 Mime1 re-run (optional) -> 09 Mime1 figure;
-            10 GSE39754 selected-gene heatmap; 11 survival data -> 12 survival curves)
+            10 GSE39754 selected-gene heatmap; 11 survival data -> 12 survival curves;
+            13 GSVA data -> 14 GSVA pathway bar plot)
 docs/       methods notes
 data/       raw/processed git-ignored; curated/ derived tables committed
 results/
@@ -159,6 +171,7 @@ From the repository root:
 export TTLL12_GPL_FILE=/path/to/GPL5175-3188.txt   # not committed (large)
 export TTLL12_GEP_DIR=/path/to/gep                  # not committed (large)
 export TTLL12_SURVIVAL_DIR=/path/to/survival        # not committed (large)
+export TTLL12_GSVA_RDATA=/path/to/GSVA/.RData      # not committed (large)
 bash scripts/run_all.sh
 ```
 
@@ -176,6 +189,8 @@ Rscript scripts/09_plot_mime1_gse24080.R .
 Rscript scripts/10_heatmap_gse39754_selected_genes.R .
 Rscript scripts/11_prepare_survival_data.R .
 Rscript scripts/12_plot_survival_curves.R .
+Rscript scripts/13_prepare_gsva_data.R .
+Rscript scripts/14_plot_gsva_pathway_barplot.R .
 ```
 
 `scripts/01_prepare_gse39754.R` downloads the GSE39754 series matrix through
@@ -210,6 +225,8 @@ Rscript scripts/12_plot_survival_curves.R .
 | `results/tables/survival_ttll12_summary.tsv` | survival cutpoints, group counts, log-rank p, Cox HR/CI |
 | `results/figures/survival_ttll12_*.pdf` | 5 individual survival curves (vector) |
 | `results/figures/survival_ttll12_*.png` | 5 individual survival curves (300 dpi) |
+| `results/figures/gsva_ttll12_gse136337_pathway_barplot.pdf` | GSVA difference bar plot (vector) |
+| `results/figures/gsva_ttll12_gse136337_pathway_barplot.png` | GSVA difference bar plot (300 dpi) |
 
 ## Notes and limitations
 

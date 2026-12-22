@@ -46,6 +46,9 @@ this repository. Curated derived tables under `data/curated/` are committed
 | `data/curated/survival_ttll12_gse24080_os.tsv` | GSE24080 OS: sample, time, event, TTLL12 expression, group |
 | `data/curated/survival_ttll12_gse136337_os.tsv` | GSE136337 OS: sample, time, event, TTLL12 expression, group |
 | `data/curated/survival_ttll12_mmrf_os.tsv` | MMRF OS: sample, time, event, TTLL12 expression, group |
+| `data/curated/gsva_ttll12_gse136337_selected_pathway_stats.tsv` | 17 selected pathways: group means/SE, High-Low difference, 95% CI, limma P/adj.P, stars |
+| `data/curated/gsva_ttll12_gse136337_selected_pathway_scores.tsv` | GSVA scores for the 17 pathways across 426 samples with group |
+| `data/curated/gsva_ttll12_gse136337_limma_full.tsv.gz` | Full limma table for all 16,213 GO terms |
 
 The curated GEP table is derived data (multi-gene rows split, duplicate
 symbols averaged, MM restricted to the 414-sample set after excluding the
@@ -73,6 +76,11 @@ from the original `survival/` folder. Place them under `data/raw/survival/`
 or set `TTLL12_SURVIVAL_DIR`; `scripts/11_prepare_survival_data.R` derives
 the curated tables and optimal-cutpoint groups
 (see `docs/methods_survival_ttll12.md`).
+
+GSVA inputs: the original `GSVA/.RData` workspace (containing `gsva_es` and
+`df_group`, not committed) is read via `TTLL12_GSVA_RDATA` by
+`scripts/13_prepare_gsva_data.R`; `docs/methods_gsva_ttll12.md` describes
+the original GSVA settings and the curated outputs.
 
 ## Generated (ignored by git)
 
