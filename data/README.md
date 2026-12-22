@@ -60,6 +60,17 @@ this repository. Curated derived tables under `data/curated/` are committed
 | `data/curated/wgcna_mmrf_tomplot_inputs.rds` | TOM plot inputs (700 selected genes, tree, colors) |
 | `data/curated/ppi_ttll12_nodes.tsv` | 42-node TTLL12 PPI network nodes (BioGRID/IntAct/STRING union) |
 | `data/curated/ppi_ttll12_edges.tsv` | 41 TTLL12 PPI edges |
+| `data/curated/immune_baseline_pairs.tsv` | 326 baseline 1:1 GSE136337 CD138+ / GSE136324 WBM pairs with clinical metadata |
+| `data/curated/immune_baseline_cibersort_scores.tsv` | 326 x 22 LM22 CIBERSORT proportions |
+| `data/curated/immune_baseline_cibersort_stats.tsv` | CIBERSORT baseline Wilcoxon/BH stats |
+| `data/curated/immune_baseline_cibersort_qc.tsv` | CIBERSORT correlation/RMSE/P per sample |
+| `data/curated/immune_baseline_ssgsea29_scores.tsv` | 326 x 29 ssGSEA scores |
+| `data/curated/immune_baseline_ssgsea29_stats.tsv` | ssGSEA baseline limma/BH stats |
+| `data/curated/immune_baseline_marker28_scores.tsv` | Exploratory 28-cell marker mean z-scores |
+| `data/curated/immune_baseline_marker28_stats.tsv` | Marker28 Wilcoxon/BH stats |
+| `data/curated/immune_cohort_audit.tsv` | Old 794 vs corrected baseline 326 cohort counts |
+| `data/curated/immune_old_all794_cibersort_stats.tsv` | Old all-794 CIBERSORT stats for comparison |
+| `data/curated/immune_old_all794_ssgsea29_stats.tsv` | Old all-794 ssGSEA29 stats for comparison |
 
 The curated GEP table is derived data (multi-gene rows split, duplicate
 symbols averaged, MM restricted to the 414-sample set after excluding the
@@ -99,6 +110,14 @@ WGCNA inputs are the local files in `WGCNA/` (`WGCNA_ready_data.RData`,
 `docs/methods_wgcna_mmrf.md`. Curated WGCNA intermediates under
 `data/curated/` allow the figures to be regenerated without the raw
 859-sample expression matrix (which is not committed).
+
+Immune inputs are the local files in `immune/` (`.RData` containing the old
+CIBERSORT result, 29-signature ssGSEA matrix, 28-cell marker table,
+GSE136324 ExpressionSet and GSE136337 phenotype), read via
+`TTLL12_IMMUNE_DIR`; see `docs/methods_immune_baseline.md`. The old
+CIBERSORT/ssGSEA matrices were generated on all 794 WBM samples and then
+subset to the 326 baseline pairs; the original GSE136324 series matrix and
+`.RData` are not committed.
 
 ## Generated (ignored by git)
 

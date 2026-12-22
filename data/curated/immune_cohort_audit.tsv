@@ -1,0 +1,12 @@
+item	value
+GSE136337 CD138+ samples (all baseline)	426
+GSE136337 unique patients (all baseline)	426
+GSE136324 WBM samples (all timepoints)	867
+GSE136324 WBM unique patients	436
+Old merged WBM samples (401 patients)	794
+Old merged WBM baseline (A_BeforeTreatment)	326
+Old merged WBM post-baseline (all other pointgroups)	468
+Baseline paired 1:1 patients (same date)	326
+Baseline Low	204
+Baseline High	122
+Patients with 1/2/3/4/5 old WBM samples	128/174/79/19/1
