@@ -12,6 +12,11 @@
 #   - TTLL12 expression is log2(intensity + 1); no additional normalization
 #     is applied (same as the original log2data_GEP object)
 #
+# Note: the MM matrix is the 414-sample MM set after removing the "MY" group
+# (file name MM除去MY组fullexpr.csv); this matches the original plotting
+# workbook data文件/GEP.HD.MGUS.SMM.MM.TTLL12.xlsx, whose second sheet records
+# HD 22 / MGUS 44 / SMM 12 / MM (去除MY) 414.
+#
 # Output (data/processed/, ignored by git):
 #   - gep_ttll12_log2.tsv  columns: sample_id, group, expression
 
@@ -63,6 +68,11 @@ group <- ifelse(grepl("^HD[0-9]+$", sample_id), "HD",
          ifelse(grepl("^MM[0-9]+$", sample_id), "MM", NA_character_))))
 if (anyNA(group)) stop("Unrecognized GEP sample names: ",
                        paste(head(sample_id[is.na(group)], 5), collapse = ", "))
+tab <- table(group)
+if (!identical(as.integer(tab[c("HD", "MGUS", "SMM", "MM")]), c(22L, 44L, 12L, 414L))) {
+  stop("Unexpected GEP group sizes: ",
+       paste(names(tab), tab, collapse = "; "))
+}
 
 out <- data.frame(sample_id = sample_id, group = group,
                   expression = as.numeric(vals), stringsAsFactors = FALSE)

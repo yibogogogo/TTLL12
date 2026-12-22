@@ -25,6 +25,9 @@ Boxplots (Welch two-sample t-test on log2 expression, stars: ** p < 0.01):
 
 - GSE39754: CON (n = 6) median 6.59 vs MM (n = 170) median 9.05, p = 0.0043
 - GEP: HD (n = 22) median 9.40 vs MM (n = 414) median 9.73, p = 0.0018
+- GEP disease stages vs MM: HD ** (p = 0.0018), MGUS *** (p = 8.78e-4),
+  SMM * (p = 0.0351); MM group = 414 MM samples after excluding the
+  145-sample MY group (see `docs/methods_boxplot_gep_stage.md`)
 
 ## Pipeline
 
@@ -53,6 +56,10 @@ Everything was re-implemented as a small, reproducible R pipeline:
    - Two-panel boxplot: GSE39754 (CON vs MM) and GEP (HD vs MM), with
      jittered points, n labels, Welch t-test significance brackets.
    - Statistics exported to `results/tables/ttll12_boxplot_stats.tsv`.
+6. **`scripts/06_boxplot_gep_stage.R`**
+   - Four-stage GEP boxplot: HD (22), MGUS (44), SMM (12), MM (414),
+     with brackets vs MM.
+   - Statistics exported to `results/tables/ttll12_gep_stage_stats.tsv`.
 
 The processed matrix (17,804 × 176) and the 11,902-gene limma result match
 the original local analysis to floating-point precision
@@ -61,18 +68,19 @@ The reconstructed GEP matrix (21,205 × 492) matches the original merged
 matrix to < 2e-11, and the TTLL12 vector matches the original log2 vector
 to < 6e-8.
 
-See `docs/methods_gse39754.md` and `docs/methods_boxplot_gse39754_gep.md`
-for details and `data/README.md` for inputs.
+See `docs/methods_gse39754.md`, `docs/methods_boxplot_gse39754_gep.md`, and
+`docs/methods_boxplot_gep_stage.md` for details and `data/README.md` for inputs.
 
 ## Repository layout
 
 ```
-scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano; 04 GEP -> 05 boxplot)
+scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano; 04 GEP -> 05/06 boxplots)
 docs/       methods notes
 data/       raw/processed placeholders (data are git-ignored)
 results/
   tables/   limma result tables (.tsv.gz)
-  figures/  gse39754_volcano.*, ttll12_boxplot_gse39754_gep.*
+  figures/  gse39754_volcano.*, ttll12_boxplot_gse39754_gep.*,
+            ttll12_boxplot_gep_stage.*
 env/        input checksums, session info
 ```
 
@@ -111,6 +119,7 @@ Rscript scripts/02_diff_limma_gse39754.R .
 Rscript scripts/03_volcano_gse39754.R .
 Rscript scripts/04_prepare_gep.R .
 Rscript scripts/05_boxplot_ttll12_gse39754_gep.R .
+Rscript scripts/06_boxplot_gep_stage.R .
 ```
 
 `scripts/01_prepare_gse39754.R` downloads the GSE39754 series matrix through
@@ -126,10 +135,13 @@ Rscript scripts/05_boxplot_ttll12_gse39754_gep.R .
 | `results/tables/gse39754_limma_adjp005_lfc1.tsv.gz` | 3,067 genes, adj.P.Val < 0.05 & \|logFC\| > 1 |
 | `results/tables/gse39754_ttll12_stats.tsv` | TTLL12 row |
 | `results/tables/ttll12_boxplot_stats.tsv` | boxplot Welch t-test statistics |
+| `results/tables/ttll12_gep_stage_stats.tsv` | GEP stage boxplot statistics |
 | `results/figures/gse39754_volcano.pdf` | vector figure |
 | `results/figures/gse39754_volcano.png` | 300 dpi raster figure |
 | `results/figures/ttll12_boxplot_gse39754_gep.pdf` | two-panel boxplot (vector) |
 | `results/figures/ttll12_boxplot_gse39754_gep.png` | two-panel boxplot (300 dpi) |
+| `results/figures/ttll12_boxplot_gep_stage.pdf` | GEP disease-stage boxplot (vector) |
+| `results/figures/ttll12_boxplot_gep_stage.png` | GEP disease-stage boxplot (300 dpi) |
 
 ## Notes and limitations
 
