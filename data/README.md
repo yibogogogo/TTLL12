@@ -101,6 +101,12 @@ this repository. Curated derived tables under `data/curated/` are committed
 | `data/curated/quantiseq_til10_signature.tsv` | quanTIseq TIL10 signature marker table |
 | `data/curated/xcell_signatures.rds` | xCell 489 signature gene sets (64 cell types) |
 | `data/curated/epic_signature_genes.rds` | EPIC-reference top-100 cell-type-specific marker sets |
+| `results/tables/deep_falsify_pc_spline.tsv` | PC-spline partial correlations for 124 robust pairs |
+| `results/tables/deep_falsify_pc_tertile.tsv` | PC-tertile-stratified correlations |
+| `results/tables/deep_falsify_shared_genes.tsv` | Re-scoring after removing shared genes |
+| `results/tables/deep_falsify_ttll12_module.tsv` | TTLL12 blue-module vs WBM-program correlations |
+| `results/tables/deep_falsify_cd8_interaction.tsv` | CD8×TTLL12 interaction robustness rows |
+| `results/tables/deep_falsify_granulocyte.tsv` | Granulocyte/eosinophil survival after PC spline+b2m |
 
 The curated GEP table is derived data (multi-gene rows split, duplicate
 symbols averaged, MM restricted to the 414-sample set after excluding the

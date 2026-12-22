@@ -109,6 +109,21 @@ Boxplots (Welch two-sample t-test on log2 expression, stars: ** p < 0.01):
     HSPC differentiation (adverse PFS HR 1.336, FDR=0.0098; adjusted 1.319).
     These are internally cross-method/adjustment-consistent but not
     externally validated; see the extended methods note.
+- Falsification checks (`docs/methods_falsification_checks.md`):
+  - PC-score spline adjustment: all 124 robust cross-compartment pairs keep
+    FDR<0.05; median |rho| 0.260→0.190; PC-tertile sign consistent 121/124.
+  - removing genes shared by both gene sets: 45/124 pairs had shared genes;
+    111/124 keep FDR<0.05; 3 sign flips (amino-acid/glutamine same-pathway
+    pairs and ER-stress vs type I IFN).
+  - TTLL12 WGCNA blue-module score recovers moderate negative correlation
+    with granulopoiesis/granulocyte differentiation (rho≈-0.22), unlike
+    TTLL12 single gene (near zero); module-level, not TTLL12-specific.
+  - CD8 T-cell × TTLL12 PFS interaction is not robust: PH p=0.034; TTLL12
+    high/low × CD8 interaction p=0.193; continuous bootstrap CI 1.08–1.43
+    but hypothesis-level only.
+  - granulopoiesis/eosinophil survival remains after PC spline+b2m
+    adjustment (granulopoiesis PFS HR 0.807, p=0.0058; eosinophils 0.725,
+    p=0.00064), but C-index increment is small (0.003–0.012).
 
 ## Pipeline
 
@@ -210,6 +225,11 @@ Everything was re-implemented as a small, reproducible R pipeline:
     - Adjusted survival for all new WBM/deconvolution scores.
 32. **`scripts/32_plot_deep_results.R`**
     - Figures for the above directions.
+33. **`scripts/33_falsification_checks.R`**
+    - PC-spline/tertile, shared-gene removal, blue-module, CD8-interaction
+      and granulocyte survival falsification checks.
+34. **`scripts/34_plot_falsification.R`**
+    - Falsification summary figures.
 
 The processed matrix (17,804 × 176) and the 11,902-gene limma result match
 the original local analysis to floating-point precision
@@ -224,7 +244,8 @@ See `docs/methods_gse39754.md`, `docs/methods_boxplot_gse39754_gep.md`,
 `docs/methods_heatmap_gse39754_selected_genes.md`, and
 `docs/methods_survival_ttll12.md`, `docs/methods_gsva_ttll12.md`, and
 `docs/methods_wgcna_mmrf.md`, `docs/methods_immune_baseline.md`,
-`docs/methods_wbm_microenv.md`, and `docs/methods_wbm_full_directions.md`
+`docs/methods_wbm_microenv.md`, `docs/methods_wbm_full_directions.md`, and
+`docs/methods_falsification_checks.md`
 for details and `data/README.md` for inputs.
 
 ## Repository layout
@@ -236,7 +257,8 @@ scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano; 04 GEP -> 05/06 bo
             13 GSVA data -> 14 GSVA pathway bar plot; 15 WGCNA data -> 16-20 WGCNA figures;
             21 immune baseline data -> 22 immune baseline figures;
             23 WBM scores -> 24 WBM analysis -> 25 WBM figures;
-            26 deep features -> 27-31 direction analyses -> 32 deep figures)
+            26 deep features -> 27-31 direction analyses -> 32 deep figures;
+            33 falsification checks -> 34 falsification figures)
 docs/       methods notes
 data/       raw/processed git-ignored; curated/ derived tables committed
 results/
@@ -321,6 +343,8 @@ Rscript scripts/29_longitudinal_recovery.R .
 Rscript scripts/30_survival_interaction_type17_hematopoiesis.R .
 Rscript scripts/31_adjusted_survival.R .
 Rscript scripts/32_plot_deep_results.R .
+Rscript scripts/33_falsification_checks.R .
+Rscript scripts/34_plot_falsification.R .
 ```
 
 `scripts/01_prepare_gse39754.R` downloads the GSE39754 series matrix through
@@ -385,6 +409,8 @@ Rscript scripts/32_plot_deep_results.R .
 | `results/tables/deep_hematopoiesis_*.tsv` | Hematopoiesis cross-compartment and lab associations |
 | `results/tables/deep_survival_new_scores.tsv` / `deep_survival_adjusted_new.tsv` | New score univariate/adjusted survival |
 | `results/figures/deep_*.png/pdf` | Extended-direction figures |
+| `results/tables/deep_falsify_*.tsv` | Falsification checks (PC spline, shared genes, module, CD8, granulocyte) |
+| `results/figures/deep_falsify_*.png/pdf` | Falsification-check figures |
 
 ## Notes and limitations
 
