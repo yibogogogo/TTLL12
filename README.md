@@ -1,12 +1,38 @@
-# TTLL12 — GSE39754 differential expression and TTLL12 boxplots
+# TTLL12 in multiple myeloma — transcriptomic, survival and bone-marrow microenvironment analyses
 
-Re-analysis of TTLL12 expression in multiple myeloma (MM) versus healthy
-donor plasma cells from GEO dataset **GSE39754**. Current repository scope:
-differential expression (limma), the volcano plot, and the TTLL12 boxplot
-in GSE39754 plus the GEP cohort. Additional figures and analyses will be
-added later.
+Re-analysis of TTLL12 in multiple myeloma (MM) using public cohorts:
+GSE39754, GEP (HD/MGUS/SMM/MM), GSE24080, MMRF-COMPASS, GSE136337 (CD138+
+plasma cells) and GSE136324 (paired whole bone marrow, WBM). This repository
+contains the complete R pipeline, curated derived tables, figures and methods
+notes for:
 
-## Key result
+- TTLL12 differential expression, volcano, boxplots and stage comparisons;
+- Venn, Mime1 feature screening, 9-gene heatmap and five survival curves;
+- GSVA, WGCNA (MMRF-COMPASS) and PPI network reconstruction;
+- paired baseline GSE136337/GSE136324 immune-infiltration audit;
+- multi-method WBM microenvironment analysis, extended “Astra-plan”
+  cross-compartment analyses, and falsification/sensitivity checks.
+
+## Current evidence summary (updated 2026-12-23)
+
+The project now has a clear separation between what is supported and what is
+only exploratory. Details and caveats are in `docs/` and summarized below.
+
+| Tier | Updated conclusion |
+|---|---|
+| High confidence | TTLL12 is higher in MM plasma cells than healthy donor plasma cells; the GSE136337/GSE136324 baseline pairing audit is correct (326 paired baseline patients, same sampling dates); old immune analysis incorrectly pooled 794 WBM samples including 468 post-baseline samples; `pcflow`/`pc_combest` post values are baseline-propagated; TTLL12 High/Low has no FDR-significant immune score difference in baseline WBM. |
+| Medium confidence (observational, internally validated) | CD138+ RNA/ribosome/RNP biosynthetic programs are negatively coupled to WBM granulopoiesis/erythropoiesis/hematopoietic programs in the 326 paired baseline samples; the signal survives PC spline adjustment and removal of shared genes for most pairs (124 robust pairs; 111/124 remain after removing shared genes). |
+| Medium confidence (observational, no external validation) | WBM granulopoiesis and xCell Eosinophils are associated with better PFS/OS after PC spline + b2m adjustment; C-index increments are small (0.003–0.012). |
+| Revised interpretation | The previously reported “Type17” marker score is not Th17-specific: a canonical 11-gene Th17 signature is null, while the Type17 score tracks granulopoiesis/erythroid/iron-heme programs. Treat it as a hematopoietic/myeloid marker program, not Th17 abundance. |
+| Low / hypothesis only | CD8 T-cell × TTLL12 PFS interaction (PH p=0.034; categorical TTLL12-group interaction p=0.193); nominal longitudinal TTLL12 recovery signals (no FDR<0.05); approximate tumor subtraction and deconvolution proxies. |
+
+**What this repository does *not* establish**: TTLL12 single-gene regulation
+of the bone-marrow microenvironment, causality of any immune association,
+or a validated clinical biomarker. The mechanistic TTLL12 axis remains
+intracellular ribosome biogenesis / RNP assembly / stress adaptation, to be
+tested experimentally.
+
+## Detailed results and analysis history
 
 TTLL12 is higher in newly diagnosed MM than in healthy donor plasma cells
 (limma, MM vs healthy donor):
@@ -73,14 +99,12 @@ Boxplots (Welch two-sample t-test on log2 expression, stars: ** p < 0.01):
   Neutrophil -0.69, Type17 -0.44 vs `pcscorebiopsy`) and **site/batch**
   (many FDR<0.05); CIBERSORT (median corr 0.337) is discordant with marker
   scores. TTLL12 High/Low shows **0 FDR-significant** features in every
-  method. The strongest survival candidate is the 25-gene **Type 17 T-helper
-  marker score**: ssGSEA OS HR 0.740 (0.632-0.867, FDR=0.0051), PFS HR 0.730
-  (0.634-0.841, FDR=3.5e-4); mean-z and rank-mean concordant; robust to PC
-  score/ISS/age/sex/site and flow PC% adjustment, split-half, bootstrap and
-  leave-one-gene-out; no TTLL12-group difference. Its markers correlate more
-  with myeloid scores than lymphoid scores, so this is a Type17-associated
-  marker program, not direct Th17 abundance. Details in
-  `docs/methods_wbm_microenv.md`.
+  method. An initial survival candidate was the 25-gene **Type 17 T-helper
+  marker score** (ssGSEA OS HR 0.740, PFS HR 0.730); however later
+  decomposition showed that it is **not Th17-specific** (canonical 11-gene
+  Th17 signature null) and instead tracks hematopoietic/myeloid programs.
+  Details in `docs/methods_wbm_microenv.md` and
+  `docs/methods_falsification_checks.md`.
 - Full Astra-plan follow-up (`docs/methods_wbm_full_directions.md`):
   - audit: `pcflow`/`pc_combest` post-treatment values equal baseline in
     360/360 and 347/347 comparisons (propagated baseline values, not usable
@@ -97,18 +121,21 @@ Boxplots (Welch two-sample t-test on log2 expression, stars: ** p < 0.01):
     methods 0.08–0.33); no consistent TTLL12 association after FDR.
   - longitudinal TTLL12×timepoint change models and LME (B/C/F/H):
     no FDR<0.05; nominal top F/C-timepoint hematopoiesis signals (small n).
-  - survival interaction: only MCPcounter CD8 T cells × TTLL12 PFS passed
-    FDR (interaction HR 1.23, 1.07–1.42, p=0.0032, FDR=0.032; exploratory).
+  - survival interaction screen: only MCPcounter CD8 T cells × TTLL12 PFS
+    passed the initial FDR screen (interaction HR 1.23, 1.07–1.42, p=0.0032,
+    FDR=0.032). Falsification found PH-assumption violation (p=0.034) and a
+    non-significant categorical TTLL12-group interaction (p=0.193), so this
+    is retained only as an exploratory hypothesis.
   - Type17 decomposition: canonical 11-gene Th17 signature is null
     (OS HR 0.985, PFS 0.922); Type17 score instead tracks granulopoiesis/
     erythropoiesis/iron-heme programs (rho≈0.5–0.7), so it is not Th17-
     specific.
-  - new survival screen: 38 FDR<0.05 associations; robust examples are
-    granulopoiesis (PFS HR 0.766, FDR=0.0019; adjusted HR 0.805, p=0.0034),
-    xCell Eosinophils (PFS HR 0.710, FDR=4.3e-4; adjusted HR 0.704), and
-    HSPC differentiation (adverse PFS HR 1.336, FDR=0.0098; adjusted 1.319).
-    These are internally cross-method/adjustment-consistent but not
-    externally validated; see the extended methods note.
+  - new survival screen: 38 FDR<0.05 associations. After PC-spline + b2m
+    adjustment, WBM granulopoiesis (PFS HR 0.807, p=0.0058) and xCell
+    Eosinophils (PFS HR 0.725, p=0.00064) remain significant, but the
+    C-index increment is small (0.003–0.012); HSPC differentiation is adverse
+    (PFS HR 1.336 initially, adjusted 1.319). These are internally
+    cross-method/adjustment-consistent but not externally validated.
 - Falsification checks (`docs/methods_falsification_checks.md`):
   - PC-score spline adjustment: all 124 robust cross-compartment pairs keep
     FDR<0.05; median |rho| 0.260→0.190; PC-tertile sign consistent 121/124.
