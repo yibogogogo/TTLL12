@@ -1,0 +1,5 @@
+section	metric	value	note
+PFS_fields	n_different_samples	2	monthspfs vs monthspfs.ar
+PFS_fields	different_values	92->81;92->81	
+PC_propagation	pre_sort_flow_plasmacellpercent_post_matches_baseline	360/360	post PC value equals patient baseline value
+PC_propagation	pc_combest_post_matches_baseline	347/347	post PC value equals patient baseline value

@@ -84,6 +84,23 @@ this repository. Curated derived tables under `data/curated/` are committed
 | `data/curated/wbm_cibersort_qc_summary.tsv` | CIBERSORT correlation/RMSE summary |
 | `data/curated/wbm_cibersort_vs_marker.tsv` | Selected CIBERSORT-vs-marker concordance |
 | `data/curated/wbm_type17_marker_expr_z.tsv` | 354 x 25 Type17 marker-gene z-scores for leave-one-out |
+| `data/curated/wbm_program_scores_z.tsv` | 867 x 45 WBM MSigDB/niche program scores (baseline SD units) |
+| `data/curated/cd138_programs_z.tsv` | 426 x 30 CD138+ GSVA/extra program scores + TTLL12 |
+| `data/curated/wbm_mcpcounter_z.tsv` | 867 x 10 MCP-counter marker-mean scores |
+| `data/curated/wbm_xcell_z.tsv` | 867 x 64 xCell-signature raw ssGSEA proxy scores |
+| `data/curated/wbm_epic_z.tsv` | 867 x 7 EPIC-reference marker proxy scores |
+| `data/curated/wbm_quantiseq_z.tsv` | 867 x 10 quanTIseq TIL10 signature proxy scores |
+| `data/curated/wbm_program_pc_residual_z.tsv` | 354 baseline WBM programs residualized on PC score |
+| `data/curated/wbm_tumor_subtracted_program_z.tsv` | 326 approximate pseudo-CD138- WBM program scores |
+| `data/curated/wbm_tumor_subtracted_immune28_z.tsv` | 326 pseudo-CD138- 28-cell ssGSEA scores |
+| `data/curated/wbm_tumor_subtracted_mcpcounter_z.tsv` | 326 pseudo-CD138- MCP-counter scores |
+| `data/curated/wbm_extended_samples.tsv` | 867 WBM samples with baseline TTLL12 mapping/protocol/clinical fields |
+| `data/curated/wbm_lr_corr.tsv` | WBM ligand–CD138+ receptor cross-compartment correlations |
+| `data/curated/wbm_audit.tsv` | PFS-field and longitudinal PC-field audit |
+| `data/curated/mcp_counter_genes.tsv` | MCP-counter official marker list |
+| `data/curated/quantiseq_til10_signature.tsv` | quanTIseq TIL10 signature marker table |
+| `data/curated/xcell_signatures.rds` | xCell 489 signature gene sets (64 cell types) |
+| `data/curated/epic_signature_genes.rds` | EPIC-reference top-100 cell-type-specific marker sets |
 
 The curated GEP table is derived data (multi-gene rows split, duplicate
 symbols averaged, MM restricted to the 414-sample set after excluding the
@@ -131,6 +148,16 @@ GSE136324 ExpressionSet and GSE136337 phenotype), read via
 CIBERSORT/ssGSEA matrices were generated on all 794 WBM samples and then
 subset to the 326 baseline pairs; the original GSE136324 series matrix and
 `.RData` are not committed.
+
+Extended-direction inputs: `immune/.RData` (GSE136324 expression/annotation,
+GSE136337 pData and classification), `survival/data_OS_136337.Rdata`
+(GSE136337 expression and TTLL12), `GSVA/c2.all.v2025.1.Hs.symbols.gmt` and
+`GSVA/c5.all.v2025.1.Hs.symbols.gmt`. Public signature resources (MCP-counter,
+xCell, EPIC, quanTIseq) were downloaded from their GitHub repositories on
+2026-12-23 and reduced to the curated signature tables above; these are
+public gene lists, not patient-level raw data. xCell and EPIC/quanTIseq scores
+in this analysis are signature-based proxies, not official constrained
+deconvolution implementations.
 
 ## Generated (ignored by git)
 

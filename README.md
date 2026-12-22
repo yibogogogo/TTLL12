@@ -81,6 +81,34 @@ Boxplots (Welch two-sample t-test on log2 expression, stars: ** p < 0.01):
   with myeloid scores than lymphoid scores, so this is a Type17-associated
   marker program, not direct Th17 abundance. Details in
   `docs/methods_wbm_microenv.md`.
+- Full Astra-plan follow-up (`docs/methods_wbm_full_directions.md`):
+  - audit: `pcflow`/`pc_combest` post-treatment values equal baseline in
+    360/360 and 347/347 comparisons (propagated baseline values, not usable
+    longitudinally); `monthspfs` vs `monthspfs.ar` differ in 2/867 samples.
+  - CD138+↔WBM cross-compartment: 410 raw-FDR<0.05, 131 partial-FDR<0.05,
+    402 permutation-FDR<0.05; 124 pairs pass all three. Strongest include
+    tumor amino-acid metabolism ↔ WBM amino-acid metabolism (rho=0.57) and
+    tumor RNA/ribosome/RNP programs ↔ WBM granulopoiesis/erythropoiesis
+    (rho≈-0.32 to -0.38; partial≈-0.2). TTLL12 single-gene coupling is weak
+    (no FDR<0.05). First CCA r=0.806, permutation p=0.005.
+  - orthogonal deconvolution proxies (MCP-counter marker mean; xCell/EPIC/
+    quanTIseq signature proxies; CIBERSORT; marker28): moderate method
+    concordance (e.g., MCPcounter–xCell median rho=0.73; CIBERSORT vs other
+    methods 0.08–0.33); no consistent TTLL12 association after FDR.
+  - longitudinal TTLL12×timepoint change models and LME (B/C/F/H):
+    no FDR<0.05; nominal top F/C-timepoint hematopoiesis signals (small n).
+  - survival interaction: only MCPcounter CD8 T cells × TTLL12 PFS passed
+    FDR (interaction HR 1.23, 1.07–1.42, p=0.0032, FDR=0.032; exploratory).
+  - Type17 decomposition: canonical 11-gene Th17 signature is null
+    (OS HR 0.985, PFS 0.922); Type17 score instead tracks granulopoiesis/
+    erythropoiesis/iron-heme programs (rho≈0.5–0.7), so it is not Th17-
+    specific.
+  - new survival screen: 38 FDR<0.05 associations; robust examples are
+    granulopoiesis (PFS HR 0.766, FDR=0.0019; adjusted HR 0.805, p=0.0034),
+    xCell Eosinophils (PFS HR 0.710, FDR=4.3e-4; adjusted HR 0.704), and
+    HSPC differentiation (adverse PFS HR 1.336, FDR=0.0098; adjusted 1.319).
+    These are internally cross-method/adjustment-consistent but not
+    externally validated; see the extended methods note.
 
 ## Pipeline
 
@@ -162,6 +190,26 @@ Everything was re-implemented as a small, reproducible R pipeline:
 25. **`scripts/25_plot_wbm_microenv.R`**
     - Type17 forest/KM/method scatter, method concordance and longitudinal
       change figures.
+26. **`scripts/26_build_mm_deep_features.R`**
+    - CD138+ and WBM extended programs (MSigDB C2/C5 + curated niche panels),
+      MCP-counter/xCell/EPIC/quanTIseq proxies, approximate tumor subtraction,
+      PC-residual scores, ligand-receptor and audit tables.
+27. **`scripts/27_cross_compartment_and_niche.R`**
+    - Cross-compartment raw/partial/permutation correlations, CCA, ridge and
+      niche-focused tables.
+28. **`scripts/28_deconvolution_tumor_subtraction.R`**
+    - Canonical cell-type cross-method concordance, deconvolution vs plasma-
+      cell/TTLL12, and raw/pseudo/residual subtraction comparisons.
+29. **`scripts/29_longitudinal_recovery.R`**
+    - TTLL12 × post-treatment change-score models and lme mixed-model
+      sensitivity.
+30. **`scripts/30_survival_interaction_type17_hematopoiesis.R`**
+    - Cox interaction screen, Type17 gene/subscore/alternative-Th17
+      decomposition, hematopoiesis and lab correlations.
+31. **`scripts/31_adjusted_survival.R`**
+    - Adjusted survival for all new WBM/deconvolution scores.
+32. **`scripts/32_plot_deep_results.R`**
+    - Figures for the above directions.
 
 The processed matrix (17,804 × 176) and the 11,902-gene limma result match
 the original local analysis to floating-point precision
@@ -175,8 +223,8 @@ See `docs/methods_gse39754.md`, `docs/methods_boxplot_gse39754_gep.md`,
 `docs/methods_mime1_gse24080.md`, and
 `docs/methods_heatmap_gse39754_selected_genes.md`, and
 `docs/methods_survival_ttll12.md`, `docs/methods_gsva_ttll12.md`, and
-`docs/methods_wgcna_mmrf.md`, `docs/methods_immune_baseline.md`, and
-`docs/methods_wbm_microenv.md`
+`docs/methods_wgcna_mmrf.md`, `docs/methods_immune_baseline.md`,
+`docs/methods_wbm_microenv.md`, and `docs/methods_wbm_full_directions.md`
 for details and `data/README.md` for inputs.
 
 ## Repository layout
@@ -187,7 +235,8 @@ scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano; 04 GEP -> 05/06 bo
             10 GSE39754 selected-gene heatmap; 11 survival data -> 12 survival curves;
             13 GSVA data -> 14 GSVA pathway bar plot; 15 WGCNA data -> 16-20 WGCNA figures;
             21 immune baseline data -> 22 immune baseline figures;
-            23 WBM scores -> 24 WBM analysis -> 25 WBM figures)
+            23 WBM scores -> 24 WBM analysis -> 25 WBM figures;
+            26 deep features -> 27-31 direction analyses -> 32 deep figures)
 docs/       methods notes
 data/       raw/processed git-ignored; curated/ derived tables committed
 results/
@@ -212,6 +261,8 @@ R (>= 4.2) with:
 - `WGCNA`, `clusterProfiler`, `org.Hs.eg.db`, `igraph`, `ggraph`, `gplots`
   (WGCNA and network figures; `AnnotationDbi`/`DBI` for org.Hs.eg.db)
 - `Biobase` (GSE136324 phenotype/expression objects read from immune/.RData)
+- `Hmisc`, `nlme` (extended WBM cross-compartment correlations and
+  longitudinal mixed-model sensitivity)
 - `Mime1` (optional, only for `scripts/08_mime1_gse24080_screen.R`)
 
 Example installation:
@@ -263,6 +314,13 @@ Rscript scripts/22_plot_immune_baseline.R .
 Rscript scripts/23_build_wbm_microenv_scores.R .
 Rscript scripts/24_analyze_wbm_microenv.R .
 Rscript scripts/25_plot_wbm_microenv.R .
+Rscript scripts/26_build_mm_deep_features.R .
+Rscript scripts/27_cross_compartment_and_niche.R .
+Rscript scripts/28_deconvolution_tumor_subtraction.R .
+Rscript scripts/29_longitudinal_recovery.R .
+Rscript scripts/30_survival_interaction_type17_hematopoiesis.R .
+Rscript scripts/31_adjusted_survival.R .
+Rscript scripts/32_plot_deep_results.R .
 ```
 
 `scripts/01_prepare_gse39754.R` downloads the GSE39754 series matrix through
@@ -318,6 +376,15 @@ Rscript scripts/25_plot_wbm_microenv.R .
 | `results/figures/wbm_type17_method_scatter.*` | Type17 score agreement across methods |
 | `results/figures/wbm_method_concordance.*` | Scoring method and CIBERSORT concordance |
 | `results/figures/wbm_longitudinal_top28.*` / `_top29.*` | Top treatment-induced changes |
+| `results/tables/deep_cross_compartment_*.tsv` | Raw/partial/permutation cross-compartment correlations |
+| `results/tables/deep_deconv_*.tsv` | Multi-method deconvolution concordance and TTLL12/PC correlations |
+| `results/tables/deep_subtraction_*.tsv` | Approximate tumor-subtraction and PC-residual comparisons |
+| `results/tables/deep_longitudinal_*.tsv` | TTLL12 × time-point change/LME analyses |
+| `results/tables/deep_interaction_cox.tsv` | TTLL12 × microenvironment survival interaction screen |
+| `results/tables/deep_type17_*.tsv` | Type17 gene/subscore/alternative-signature decomposition |
+| `results/tables/deep_hematopoiesis_*.tsv` | Hematopoiesis cross-compartment and lab associations |
+| `results/tables/deep_survival_new_scores.tsv` / `deep_survival_adjusted_new.tsv` | New score univariate/adjusted survival |
+| `results/figures/deep_*.png/pdf` | Extended-direction figures |
 
 ## Notes and limitations
 
