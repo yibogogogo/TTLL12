@@ -105,3 +105,39 @@ $Package
 $Version
 [1] "0.7-26"
 
+$Package
+[1] "WGCNA"
+
+$Version
+[1] "1.74"
+
+$Package
+[1] "clusterProfiler"
+
+$Version
+[1] "4.12.6"
+
+$Package
+[1] "org.Hs.eg.db"
+
+$Version
+[1] "3.19.1"
+
+$Package
+[1] "igraph"
+
+$Version
+[1] "2.1.1"
+
+$Package
+[1] "ggraph"
+
+$Version
+[1] "2.2.1"
+
+$Package
+[1] "gplots"
+
+$Version
+[1] "3.2.0"
+

@@ -1,0 +1,42 @@
+source	target	supporting_databases	experimental_evidence	avg_confidence	num_supporting_db
+TTLL12	ACTR2	BioGRID	Co-fractionation	NA	1
+TTLL12	ACTR3	BioGRID	Co-fractionation	NA	1
+TTLL12	ARPC4	BioGRID	Co-fractionation	NA	1
+TTLL12	ATP6V1F	BioGRID	Co-fractionation	NA	1
+TTLL12	DNAJB1	STRING|BioGRID|IntAct	prediction|Two-hybrid|two hybrid prey pooling approach	0.797	3
+TTLL12	DNAJB4	STRING	prediction	0.671	1
+TTLL12	EEF1A1	STRING|BioGRID|IntAct	prediction|Two-hybrid|two hybrid prey pooling approach	0.808	3
+TTLL12	EEF1A2	STRING|BioGRID|IntAct	prediction|Two-hybrid|two hybrid array	0.724	3
+TTLL12	EEF1AKMT1	STRING	prediction	0.786	1
+TTLL12	FAM222B	BioGRID|IntAct	Two-hybrid|validated two hybrid	NA	2
+TTLL12	FOCAD	BioGRID	Co-fractionation	NA	1
+TTLL12	IPO11	BioGRID	Co-fractionation	NA	1
+TTLL12	NSUN2	BioGRID	Co-fractionation	NA	1
+TTLL12	PBDC1	STRING	prediction	0.832	1
+TTLL12	PPME1	BioGRID	Co-fractionation	NA	1
+TTLL12	PRR35	BioGRID	Two-hybrid	NA	1
+TTLL12	PSMB7	BioGRID	Co-fractionation	NA	1
+TTLL12	RBCK1	BioGRID	Co-fractionation	NA	1
+TTLL12	RPRD1A	BioGRID	Co-fractionation	NA	1
+TTLL12	STUB1	BioGRID	Co-fractionation	NA	1
+TTLL12	TTL	STRING	prediction	0.587	1
+TTLL12	TTLL1	STRING	prediction	0.609	1
+TTLL12	TTLL10	STRING	prediction	0.546	1
+TTLL12	TTLL11	STRING	prediction	0.664	1
+TTLL12	TTLL4	STRING	prediction	0.722	1
+TTLL12	TTLL5	STRING	prediction	0.484	1
+TTLL12	TTLL9	STRING	prediction	0.677	1
+TTLL12	UBE2A	BioGRID	Co-fractionation	NA	1
+TTLL12	UBE2B	BioGRID	Co-fractionation	NA	1
+TTLL12	UBE2C	BioGRID	Co-fractionation	NA	1
+TTLL12	UBE2D1	BioGRID	Co-fractionation	NA	1
+TTLL12	UBE2V2	BioGRID	Co-fractionation	NA	1
+TTLL12	UBXN7	BioGRID	Co-fractionation	NA	1
+TTLL12	UFM1	BioGRID	Co-fractionation	NA	1
+TTLL12	UNK	BioGRID	Co-fractionation	NA	1
+TTLL12	USP34	BioGRID	Co-fractionation	NA	1
+TTLL12	USP9X	BioGRID	Co-fractionation	NA	1
+TTLL12	VBP1	BioGRID	Co-fractionation	NA	1
+TTLL12	VPS4B	BioGRID	Co-fractionation	NA	1
+TTLL12	ZRANB2	BioGRID	Co-fractionation	NA	1
+TTLL12	ZYX	BioGRID	Co-fractionation	NA	1

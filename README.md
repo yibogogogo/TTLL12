@@ -50,6 +50,11 @@ Boxplots (Welch two-sample t-test on log2 expression, stars: ** p < 0.01):
   ribosome biogenesis, de novo IMP/AMP synthesis, CCT/TriC chaperonin and
   Cajal-body RNP localization are higher in High; ER protein folding,
   UPR-ERAD and autophagy are lower in High.
+- WGCNA (MMRF-COMPASS, 859 expression samples, 16,511 genes, 63 modules):
+  TTLL12 is in the 725-gene blue module; TOM heatmap, module-trait heatmap,
+  MM-GS scatter and blue-module GO enrichment were reconstructed. Legacy
+  figures used positional (misaligned) trait pairing; both legacy and
+  corrected versions are included. PPI network: 42 nodes / 41 edges.
 
 ## Pipeline
 
@@ -110,6 +115,11 @@ Everything was re-implemented as a small, reproducible R pipeline:
 14. **`scripts/14_plot_gsva_pathway_barplot.R`**
     - High-Low GSVA score difference bar plot with 95% CI error bars,
       6 grouped pathway modules and significance stars.
+15. **`scripts/15_prepare_wgcna_mmrf.R`**
+    - Final MMRF WGCNA network (63 modules, blue 725 genes), ME/trait/GS
+      tables, GO enrichment and PPI curated tables.
+16–20. **WGCNA figures**: TOM heatmap, MM-GS scatter (legacy + corrected),
+    module-trait heatmaps (legacy + corrected), GO dot plot, PPI network.
 
 The processed matrix (17,804 × 176) and the 11,902-gene limma result match
 the original local analysis to floating-point precision
@@ -122,7 +132,8 @@ See `docs/methods_gse39754.md`, `docs/methods_boxplot_gse39754_gep.md`,
 `docs/methods_boxplot_gep_stage.md`, `docs/methods_venn_deg_aag.md`, and
 `docs/methods_mime1_gse24080.md`, and
 `docs/methods_heatmap_gse39754_selected_genes.md`, and
-`docs/methods_survival_ttll12.md`, and `docs/methods_gsva_ttll12.md`
+`docs/methods_survival_ttll12.md`, `docs/methods_gsva_ttll12.md`, and
+`docs/methods_wgcna_mmrf.md`
 for details and `data/README.md` for inputs.
 
 ## Repository layout
@@ -131,7 +142,7 @@ for details and `data/README.md` for inputs.
 scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano; 04 GEP -> 05/06 boxplots;
             07 Venn DEGs vs AAGs; 08 Mime1 re-run (optional) -> 09 Mime1 figure;
             10 GSE39754 selected-gene heatmap; 11 survival data -> 12 survival curves;
-            13 GSVA data -> 14 GSVA pathway bar plot)
+            13 GSVA data -> 14 GSVA pathway bar plot; 15 WGCNA data -> 16-20 WGCNA figures)
 docs/       methods notes
 data/       raw/processed git-ignored; curated/ derived tables committed
 results/
@@ -153,6 +164,8 @@ R (>= 4.2) with:
 - `ggvenn` (Venn figure), `UpSetR`, `DOSE`, `patchwork`, `png` (Mime1 figure)
 - `pheatmap` (GSE39754 heatmap)
 - `survival`, `maxstat` (survival curves and optimal cutpoints)
+- `WGCNA`, `clusterProfiler`, `org.Hs.eg.db`, `igraph`, `ggraph`, `gplots`
+  (WGCNA and network figures; `AnnotationDbi`/`DBI` for org.Hs.eg.db)
 - `Mime1` (optional, only for `scripts/08_mime1_gse24080_screen.R`)
 
 Example installation:
@@ -172,6 +185,7 @@ export TTLL12_GPL_FILE=/path/to/GPL5175-3188.txt   # not committed (large)
 export TTLL12_GEP_DIR=/path/to/gep                  # not committed (large)
 export TTLL12_SURVIVAL_DIR=/path/to/survival        # not committed (large)
 export TTLL12_GSVA_RDATA=/path/to/GSVA/.RData      # not committed (large)
+export TTLL12_WGCNA_DIR=/path/to/WGCNA              # not committed (large)
 bash scripts/run_all.sh
 ```
 
@@ -191,6 +205,12 @@ Rscript scripts/11_prepare_survival_data.R .
 Rscript scripts/12_plot_survival_curves.R .
 Rscript scripts/13_prepare_gsva_data.R .
 Rscript scripts/14_plot_gsva_pathway_barplot.R .
+Rscript scripts/15_prepare_wgcna_mmrf.R .
+Rscript scripts/16_plot_wgcna_mmrf_tom.R .
+Rscript scripts/17_plot_wgcna_mmrf_scatter.R .
+Rscript scripts/18_plot_wgcna_mmrf_module_trait.R .
+Rscript scripts/19_plot_wgcna_mmrf_go.R .
+Rscript scripts/20_plot_wgcna_mmrf_ppi_network.R .
 ```
 
 `scripts/01_prepare_gse39754.R` downloads the GSE39754 series matrix through
@@ -227,6 +247,11 @@ Rscript scripts/14_plot_gsva_pathway_barplot.R .
 | `results/figures/survival_ttll12_*.png` | 5 individual survival curves (300 dpi) |
 | `results/figures/gsva_ttll12_gse136337_pathway_barplot.pdf` | GSVA difference bar plot (vector) |
 | `results/figures/gsva_ttll12_gse136337_pathway_barplot.png` | GSVA difference bar plot (300 dpi) |
+| `results/figures/wgcna_mmrf_tom_heatmap.*` | TOM heatmap (700 selected genes) |
+| `results/figures/wgcna_mmrf_mm_gs_*_legacy.*` / `*_corrected.*` | Blue-module MM-vs-GS scatters |
+| `results/figures/wgcna_mmrf_module_trait_legacy.*` / `*_corrected.*` | 63-module x 2-trait heatmaps |
+| `results/figures/wgcna_mmrf_blue_go_dotplot.*` | Blue-module GO enrichment dot plot |
+| `results/figures/ppi_ttll12_network.*` | TTLL12 PPI network (42 nodes) |
 
 ## Notes and limitations
 

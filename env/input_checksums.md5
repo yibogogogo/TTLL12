@@ -16,3 +16,8 @@ c661f77dd613d427108fdb55d04652f5  survival/data_OS_mmrf.Rdata
 09b92aca28ee4cc2303a9bc9aa1b453a  GSVA/.RData
 ae7eccc86d652e55b5f43377dbfc60ee  GSVA/c5.all.v2025.1.Hs.symbols.gmt
 17c49b955b627d57c0d6f8cb614fdc2d  GSVA/GSVA136337分类表.Rdata
+cd7ec5c8d225a2272fdedd201f4c41e4  WGCNA/WGCNA_ready_data.RData
+ef32e0a28627b7ab75b6aaa785920d00  WGCNA/MMRF_bluegenes.Rdata
+0c4a647ace5755fa64633cdb58e737c5  WGCNA/ppi_network_advanced_nodes.txt
+4f6638c8156b8953290c02107714fd2c  WGCNA/ppi_network_advanced_edges.txt
+3afd0928f13be259b742b7a96a72f74a  WGCNA/WGCNA.R

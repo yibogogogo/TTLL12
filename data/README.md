@@ -49,6 +49,17 @@ this repository. Curated derived tables under `data/curated/` are committed
 | `data/curated/gsva_ttll12_gse136337_selected_pathway_stats.tsv` | 17 selected pathways: group means/SE, High-Low difference, 95% CI, limma P/adj.P, stars |
 | `data/curated/gsva_ttll12_gse136337_selected_pathway_scores.tsv` | GSVA scores for the 17 pathways across 426 samples with group |
 | `data/curated/gsva_ttll12_gse136337_limma_full.tsv.gz` | Full limma table for all 16,213 GO terms |
+| `data/curated/wgcna_mmrf_module_colors.tsv` | 16,511 genes with final WGCNA module label/color |
+| `data/curated/wgcna_mmrf_module_eigengenes.tsv` | 859 samples x 63 ordered module eigengenes |
+| `data/curated/wgcna_mmrf_traits.tsv` | 859 samples: raw/filled ISS stage and OS time (with original cli row order) |
+| `data/curated/wgcna_mmrf_module_trait_stats.tsv` | Legacy positional and sample-aligned module-trait correlations/p |
+| `data/curated/wgcna_mmrf_blue_gene_stats.tsv` | 725 blue genes: MM in blue, legacy/aligned GS for ISS and OS |
+| `data/curated/wgcna_mmrf_go_enrichment_full.tsv` | Full enrichGO table for blue-module genes |
+| `data/curated/wgcna_mmrf_go_enrichment_selected.tsv` | 15 GO terms plotted in the reference GO dot plot |
+| `data/curated/wgcna_mmrf_network.rds` | Final 63-module WGCNA network object (curated intermediate) |
+| `data/curated/wgcna_mmrf_tomplot_inputs.rds` | TOM plot inputs (700 selected genes, tree, colors) |
+| `data/curated/ppi_ttll12_nodes.tsv` | 42-node TTLL12 PPI network nodes (BioGRID/IntAct/STRING union) |
+| `data/curated/ppi_ttll12_edges.tsv` | 41 TTLL12 PPI edges |
 
 The curated GEP table is derived data (multi-gene rows split, duplicate
 symbols averaged, MM restricted to the 414-sample set after excluding the
@@ -81,6 +92,13 @@ GSVA inputs: the original `GSVA/.RData` workspace (containing `gsva_es` and
 `df_group`, not committed) is read via `TTLL12_GSVA_RDATA` by
 `scripts/13_prepare_gsva_data.R`; `docs/methods_gsva_ttll12.md` describes
 the original GSVA settings and the curated outputs.
+
+WGCNA inputs are the local files in `WGCNA/` (`WGCNA_ready_data.RData`,
+`MMRF_bluegenes.Rdata`, `ppi_network_advanced_nodes.txt`,
+`ppi_network_advanced_edges.txt`), read via `TTLL12_WGCNA_DIR`; see
+`docs/methods_wgcna_mmrf.md`. Curated WGCNA intermediates under
+`data/curated/` allow the figures to be regenerated without the raw
+859-sample expression matrix (which is not committed).
 
 ## Generated (ignored by git)
 
