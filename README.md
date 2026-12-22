@@ -39,6 +39,12 @@ Boxplots (Welch two-sample t-test on log2 expression, stars: ** p < 0.01):
   4 genes).
 - GSE39754 heatmap of the same 9 genes (row z-score, CON vs MM annotation)
   reproduces the original pheatmap style (blue-white-red, no clustering).
+- Survival (optimal cutpoint `maxstat` log-rank, Cox HR High vs Low):
+  - GSE136337 PFS: Low 383 / High 43, p = 0.004, HR = 1.93 (1.22-3.05)
+  - GSE24080 EFS: Low 367 / High 41, p < 0.0001, HR = 2.43 (1.54-3.85)
+  - GSE24080 OS: Low 330 / High 78, p = 0.0015, HR = 1.82 (1.25-2.64)
+  - GSE136337 OS: Low 267 / High 159, p = 0.0027, HR = 1.55 (1.16-2.08)
+  - MMRF OS: Low 283 / High 481, p = 0.0056, HR = 1.64 (1.15-2.34)
 
 ## Pipeline
 
@@ -86,6 +92,13 @@ Everything was re-implemented as a small, reproducible R pipeline:
 10. **`scripts/10_heatmap_gse39754_selected_genes.R`**
     - pheatmap of the 9 selected genes across GSE39754 (CON vs MM),
       row-scaled, blue-white-red, no clustering.
+11. **`scripts/11_prepare_survival_data.R`**
+    - Extracts TTLL12 + survival time/event from the five local survival
+      datasets, computes the optimal cutpoint via `maxstat.test`
+      (the `survminer::surv_cutpoint` rule), and writes curated tables.
+12. **`scripts/12_plot_survival_curves.R`**
+    - Individual Kaplan-Meier figures for GSE136337 PFS, GSE24080 EFS,
+      GSE24080 OS, GSE136337 OS and MMRF OS (log-rank p + Cox HR).
 
 The processed matrix (17,804 × 176) and the 11,902-gene limma result match
 the original local analysis to floating-point precision
@@ -97,7 +110,8 @@ to < 6e-8.
 See `docs/methods_gse39754.md`, `docs/methods_boxplot_gse39754_gep.md`,
 `docs/methods_boxplot_gep_stage.md`, `docs/methods_venn_deg_aag.md`, and
 `docs/methods_mime1_gse24080.md`, and
-`docs/methods_heatmap_gse39754_selected_genes.md`
+`docs/methods_heatmap_gse39754_selected_genes.md`, and
+`docs/methods_survival_ttll12.md`
 for details and `data/README.md` for inputs.
 
 ## Repository layout
@@ -105,7 +119,7 @@ for details and `data/README.md` for inputs.
 ```
 scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano; 04 GEP -> 05/06 boxplots;
             07 Venn DEGs vs AAGs; 08 Mime1 re-run (optional) -> 09 Mime1 figure;
-            10 GSE39754 selected-gene heatmap)
+            10 GSE39754 selected-gene heatmap; 11 survival data -> 12 survival curves)
 docs/       methods notes
 data/       raw/processed git-ignored; curated/ derived tables committed
 results/
@@ -126,6 +140,7 @@ R (>= 4.2) with:
 - `ggplot2`, `ggrepel`, `dplyr`
 - `ggvenn` (Venn figure), `UpSetR`, `DOSE`, `patchwork`, `png` (Mime1 figure)
 - `pheatmap` (GSE39754 heatmap)
+- `survival`, `maxstat` (survival curves and optimal cutpoints)
 - `Mime1` (optional, only for `scripts/08_mime1_gse24080_screen.R`)
 
 Example installation:
@@ -143,6 +158,7 @@ From the repository root:
 ```bash
 export TTLL12_GPL_FILE=/path/to/GPL5175-3188.txt   # not committed (large)
 export TTLL12_GEP_DIR=/path/to/gep                  # not committed (large)
+export TTLL12_SURVIVAL_DIR=/path/to/survival        # not committed (large)
 bash scripts/run_all.sh
 ```
 
@@ -158,6 +174,8 @@ Rscript scripts/06_boxplot_gep_stage.R .
 Rscript scripts/07_venn_deg_aag.R .
 Rscript scripts/09_plot_mime1_gse24080.R .
 Rscript scripts/10_heatmap_gse39754_selected_genes.R .
+Rscript scripts/11_prepare_survival_data.R .
+Rscript scripts/12_plot_survival_curves.R .
 ```
 
 `scripts/01_prepare_gse39754.R` downloads the GSE39754 series matrix through
@@ -189,6 +207,9 @@ Rscript scripts/10_heatmap_gse39754_selected_genes.R .
 | `results/figures/mime1_gse24080_feature_selection.png` | Mime1 feature-selection figure (300 dpi) |
 | `results/figures/gse39754_selected_genes_heatmap.pdf` | 9-gene GSE39754 heatmap (vector) |
 | `results/figures/gse39754_selected_genes_heatmap.png` | 9-gene GSE39754 heatmap (300 dpi) |
+| `results/tables/survival_ttll12_summary.tsv` | survival cutpoints, group counts, log-rank p, Cox HR/CI |
+| `results/figures/survival_ttll12_*.pdf` | 5 individual survival curves (vector) |
+| `results/figures/survival_ttll12_*.png` | 5 individual survival curves (300 dpi) |
 
 ## Notes and limitations
 
