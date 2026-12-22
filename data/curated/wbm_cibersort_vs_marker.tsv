@@ -1,0 +1,19 @@
+cibersort_cell	marker_cell	r	n
+T cells CD8	Activated CD8 T cell	0.383148107676621	326
+T cells regulatory (Tregs)	Regulatory T cell	-0.215438631703981	326
+T cells follicular helper	T follicular helper cell	-0.0655890433974508	326
+T cells gamma delta	Gamma delta T cell	0.265426681154398	326
+NK cells resting	Natural killer cell	-0.17801894060581	326
+NK cells activated	CD56dim natural killer cell	0.169842058108979	326
+Monocytes	Monocyte	0.549159474476021	326
+Macrophages M0	Macrophage	0.151435887595384	326
+Macrophages M1	Macrophage	-0.111372666094857	326
+Macrophages M2	Macrophage	-0.288943435504124	326
+Dendritic cells resting	Immature dendritic cell	-0.0335026302319959	326
+Dendritic cells activated	Activated dendritic cell	-0.346812813771187	326
+Mast cells resting	Mast cell	0.368287188173638	326
+Mast cells activated	Mast cell	-0.129472232918072	326
+Eosinophils	Eosinophil	0.533721177096542	326
+Neutrophils	Neutrophil	0.769932892841971	326
+B cells naive	Immature  B cell	-0.0574102400565467	326
+B cells memory	Memory B cell	-0.574251328672992	326

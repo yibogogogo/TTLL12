@@ -1,0 +1,143 @@
+comparison	feature	r	n
+custom_ssGSEA_vs_old_GSVA	aDCs	0.999999999798198	794
+custom_ssGSEA_vs_old_GSVA	APC co inhibition	0.999999999133633	794
+custom_ssGSEA_vs_old_GSVA	APC co stimulation	0.999999996979687	794
+custom_ssGSEA_vs_old_GSVA	B cells	0.999999998581763	794
+custom_ssGSEA_vs_old_GSVA	CCR	0.999998568377421	794
+custom_ssGSEA_vs_old_GSVA	CD8+ T cells	0.999999999996042	794
+custom_ssGSEA_vs_old_GSVA	Check-point	0.999999905151886	794
+custom_ssGSEA_vs_old_GSVA	Cytolytic activity	0.999999999961696	794
+custom_ssGSEA_vs_old_GSVA	DCs	0.999999999930762	794
+custom_ssGSEA_vs_old_GSVA	HLA	0.999999984546311	794
+custom_ssGSEA_vs_old_GSVA	iDCs	0.999999999597055	794
+custom_ssGSEA_vs_old_GSVA	Inflammation-promoting	0.999999992244096	794
+custom_ssGSEA_vs_old_GSVA	Macrophages	0.999999998850051	794
+custom_ssGSEA_vs_old_GSVA	Mast cells	0.999999998762535	794
+custom_ssGSEA_vs_old_GSVA	MHC class I	0.999999999996668	794
+custom_ssGSEA_vs_old_GSVA	Neutrophils	0.999999999644691	794
+custom_ssGSEA_vs_old_GSVA	NK cells	0.999999999978313	794
+custom_ssGSEA_vs_old_GSVA	Parainflammation	0.999999985328296	794
+custom_ssGSEA_vs_old_GSVA	pDCs	0.999999995148988	794
+custom_ssGSEA_vs_old_GSVA	T cell co-inhibition	0.999999997074004	794
+custom_ssGSEA_vs_old_GSVA	T cell co-stimulation	0.999999989676172	794
+custom_ssGSEA_vs_old_GSVA	T helper cells	0.999999999998846	794
+custom_ssGSEA_vs_old_GSVA	Tfh	0.99999999812159	794
+custom_ssGSEA_vs_old_GSVA	Th1 cells	0.999999995550806	794
+custom_ssGSEA_vs_old_GSVA	Th2 cells	0.999999994412753	794
+custom_ssGSEA_vs_old_GSVA	TIL	0.99999991902499	794
+custom_ssGSEA_vs_old_GSVA	Treg	0.999999849251095	794
+custom_ssGSEA_vs_old_GSVA	Type I IFN Reponse	0.999999999021643	794
+custom_ssGSEA_vs_old_GSVA	Type II IFN Reponse	0.999999999970464	794
+ssGSEA_vs_meanz	aDCs	0.745067978432321	17912
+ssGSEA_vs_meanz	APC co inhibition	0.929990363753087	17912
+ssGSEA_vs_meanz	APC co stimulation	0.790180100375546	17912
+ssGSEA_vs_meanz	B cells	0.956393017758299	17912
+ssGSEA_vs_meanz	CCR	0.725490773006832	17912
+ssGSEA_vs_meanz	CD8+ T cells	0.959651591493437	17912
+ssGSEA_vs_meanz	Check-point	0.745781349038751	17912
+ssGSEA_vs_meanz	Cytolytic activity	0.963198565404835	17912
+ssGSEA_vs_meanz	DCs	0.966218749300853	17912
+ssGSEA_vs_meanz	HLA	0.683603525394744	17912
+ssGSEA_vs_meanz	iDCs	0.848231425750244	17912
+ssGSEA_vs_meanz	Inflammation-promoting	0.930924133476167	17912
+ssGSEA_vs_meanz	Macrophages	0.891442212560485	17912
+ssGSEA_vs_meanz	Mast cells	0.945678739643152	17912
+ssGSEA_vs_meanz	MHC class I	0.590385786155845	17912
+ssGSEA_vs_meanz	Neutrophils	0.942692766544076	17912
+ssGSEA_vs_meanz	NK cells	0.990622379163005	17912
+ssGSEA_vs_meanz	Parainflammation	0.905988395480212	17912
+ssGSEA_vs_meanz	pDCs	0.922855017408047	17912
+ssGSEA_vs_meanz	T cell co-inhibition	0.796659674360195	17912
+ssGSEA_vs_meanz	T cell co-stimulation	0.801241402438009	17912
+ssGSEA_vs_meanz	T helper cells	0.926229991972844	17912
+ssGSEA_vs_meanz	Tfh	0.952050365001606	17912
+ssGSEA_vs_meanz	Th1 cells	0.824170546140648	17912
+ssGSEA_vs_meanz	Th2 cells	0.812479171553815	17912
+ssGSEA_vs_meanz	TIL	0.885995909604447	17912
+ssGSEA_vs_meanz	Treg	0.73571798516643	17912
+ssGSEA_vs_meanz	Type I IFN Reponse	0.921783659093292	17912
+ssGSEA_vs_meanz	Type II IFN Reponse	0.978061487671959	17912
+ssGSEA_vs_meanz	Activated CD8 T cell	0.860325450379301	17912
+ssGSEA_vs_meanz	Central memory CD8 T cell	0.680162456561673	17912
+ssGSEA_vs_meanz	Effector memeory CD8 T cell	0.82127401488832	17912
+ssGSEA_vs_meanz	Activated CD4 T cell	0.911137529974569	17912
+ssGSEA_vs_meanz	Central memory CD4 T cell	0.771610713091548	17912
+ssGSEA_vs_meanz	Effector memeory CD4 T cell	0.826064800965622	17912
+ssGSEA_vs_meanz	T follicular helper cell	0.863518733132285	17912
+ssGSEA_vs_meanz	Gamma delta T cell	0.77912719004829	17912
+ssGSEA_vs_meanz	Type 1 T helper cell	0.719960434373578	17912
+ssGSEA_vs_meanz	Type 17 T helper cell	0.808967699781417	17912
+ssGSEA_vs_meanz	Type 2 T helper cell	0.801922385806683	17912
+ssGSEA_vs_meanz	Regulatory T cell	0.871707584499138	17912
+ssGSEA_vs_meanz	Activated B cell	0.946919417745108	17912
+ssGSEA_vs_meanz	Immature  B cell	0.893837994007011	17912
+ssGSEA_vs_meanz	Memory B cell	0.856237591029928	17912
+ssGSEA_vs_meanz	Natural killer cell	0.808960491962228	17912
+ssGSEA_vs_meanz	CD56bright natural killer cell	0.810104830827024	17912
+ssGSEA_vs_meanz	CD56dim natural killer cell	0.882149790391773	17912
+ssGSEA_vs_meanz	Myeloid derived suppressor cell	0.844517987550801	17912
+ssGSEA_vs_meanz	Natural killer T cell	0.689369878770853	17912
+ssGSEA_vs_meanz	Activated dendritic cell	0.883196280876259	17912
+ssGSEA_vs_meanz	Plasmacytoid dendritic cell	0.733893731545252	17912
+ssGSEA_vs_meanz	Immature dendritic cell	0.64812014318046	17912
+ssGSEA_vs_meanz	Macrophage	0.944859750064095	17912
+ssGSEA_vs_meanz	Eosinophil	0.626017472257922	17912
+ssGSEA_vs_meanz	Mast cell	0.899150971291391	17912
+ssGSEA_vs_meanz	Monocyte	0.777505285301418	17912
+ssGSEA_vs_meanz	Neutrophil	0.967393879540579	17912
+ssGSEA_vs_rankmean	Activated CD8 T cell	0.996777320621212	17912
+ssGSEA_vs_rankmean	Central memory CD8 T cell	0.896164127038342	17912
+ssGSEA_vs_rankmean	Effector memeory CD8 T cell	0.994677047721452	17912
+ssGSEA_vs_rankmean	Activated CD4 T cell	0.993372953284473	17912
+ssGSEA_vs_rankmean	Central memory CD4 T cell	0.990921471246491	17912
+ssGSEA_vs_rankmean	Effector memeory CD4 T cell	0.949463087647382	17912
+ssGSEA_vs_rankmean	T follicular helper cell	0.989702685083997	17912
+ssGSEA_vs_rankmean	Gamma delta T cell	0.991570993119005	17912
+ssGSEA_vs_rankmean	Type 1 T helper cell	0.967063943312587	17912
+ssGSEA_vs_rankmean	Type 17 T helper cell	0.973470729953095	17912
+ssGSEA_vs_rankmean	Type 2 T helper cell	0.983160650111534	17912
+ssGSEA_vs_rankmean	Regulatory T cell	0.987884685184967	17912
+ssGSEA_vs_rankmean	Activated B cell	0.995828010571952	17912
+ssGSEA_vs_rankmean	Immature  B cell	0.994027051032263	17912
+ssGSEA_vs_rankmean	Memory B cell	0.979413377049146	17912
+ssGSEA_vs_rankmean	Natural killer cell	0.987281018661638	17912
+ssGSEA_vs_rankmean	CD56bright natural killer cell	0.984367938434805	17912
+ssGSEA_vs_rankmean	CD56dim natural killer cell	0.983310916469316	17912
+ssGSEA_vs_rankmean	Myeloid derived suppressor cell	0.998227270936039	17912
+ssGSEA_vs_rankmean	Natural killer T cell	0.964372168561056	17912
+ssGSEA_vs_rankmean	Activated dendritic cell	0.992661255219235	17912
+ssGSEA_vs_rankmean	Plasmacytoid dendritic cell	0.990405237814484	17912
+ssGSEA_vs_rankmean	Immature dendritic cell	0.98780847880448	17912
+ssGSEA_vs_rankmean	Macrophage	0.9955066807689	17912
+ssGSEA_vs_rankmean	Eosinophil	0.979071448761403	17912
+ssGSEA_vs_rankmean	Mast cell	0.988880393203592	17912
+ssGSEA_vs_rankmean	Monocyte	0.99337545531882	17912
+ssGSEA_vs_rankmean	Neutrophil	0.998235039789452	17912
+meanz_vs_rankmean	Activated CD8 T cell	0.865159485959453	17912
+meanz_vs_rankmean	Central memory CD8 T cell	0.782833795559271	17912
+meanz_vs_rankmean	Effector memeory CD8 T cell	0.811108090249106	17912
+meanz_vs_rankmean	Activated CD4 T cell	0.928417223142491	17912
+meanz_vs_rankmean	Central memory CD4 T cell	0.786958713860992	17912
+meanz_vs_rankmean	Effector memeory CD4 T cell	0.812176125909834	17912
+meanz_vs_rankmean	T follicular helper cell	0.883010407776357	17912
+meanz_vs_rankmean	Gamma delta T cell	0.783550858659095	17912
+meanz_vs_rankmean	Type 1 T helper cell	0.740606924630621	17912
+meanz_vs_rankmean	Type 17 T helper cell	0.85328790605588	17912
+meanz_vs_rankmean	Type 2 T helper cell	0.820689451088821	17912
+meanz_vs_rankmean	Regulatory T cell	0.86424488504425	17912
+meanz_vs_rankmean	Activated B cell	0.942028963806747	17912
+meanz_vs_rankmean	Immature  B cell	0.897063378718445	17912
+meanz_vs_rankmean	Memory B cell	0.913053125973451	17912
+meanz_vs_rankmean	Natural killer cell	0.826319781306853	17912
+meanz_vs_rankmean	CD56bright natural killer cell	0.797864969991151	17912
+meanz_vs_rankmean	CD56dim natural killer cell	0.890607336719196	17912
+meanz_vs_rankmean	Myeloid derived suppressor cell	0.838956039496359	17912
+meanz_vs_rankmean	Natural killer T cell	0.720004861832462	17912
+meanz_vs_rankmean	Activated dendritic cell	0.884209954981956	17912
+meanz_vs_rankmean	Plasmacytoid dendritic cell	0.715594742851745	17912
+meanz_vs_rankmean	Immature dendritic cell	0.639747285308198	17912
+meanz_vs_rankmean	Macrophage	0.955209024530759	17912
+meanz_vs_rankmean	Eosinophil	0.681869713634068	17912
+meanz_vs_rankmean	Mast cell	0.900954087929702	17912
+meanz_vs_rankmean	Monocyte	0.79932742165455	17912
+meanz_vs_rankmean	Neutrophil	0.968934905554373	17912

@@ -1,0 +1,57 @@
+family	feature	rho
+28_cell_ssGSEA	Activated dendritic cell	0.54674789023187
+28_cell_ssGSEA	Neutrophil	0.544127510537851
+29_signature_ssGSEA	Neutrophils	0.483973742102106
+28_cell_ssGSEA	Macrophage	0.483223632378609
+28_cell_ssGSEA	Monocyte	0.477370720699093
+29_signature_ssGSEA	DCs	0.458777034415645
+29_signature_ssGSEA	pDCs	0.453013930319324
+29_signature_ssGSEA	Mast cells	0.452458584029263
+28_cell_ssGSEA	Immature dendritic cell	0.424999644962491
+29_signature_ssGSEA	APC co inhibition	0.421338903928203
+29_signature_ssGSEA	CCR	0.419434279852061
+29_signature_ssGSEA	Macrophages	0.418952781363845
+28_cell_ssGSEA	Immature  B cell	-0.413358472243168
+28_cell_ssGSEA	T follicular helper cell	0.413093918579417
+29_signature_ssGSEA	Type II IFN Reponse	0.405063984521717
+28_cell_ssGSEA	Memory B cell	0.381683175347277
+28_cell_ssGSEA	Central memory CD8 T cell	0.379875391978316
+29_signature_ssGSEA	Treg	-0.379683604097336
+28_cell_ssGSEA	Plasmacytoid dendritic cell	0.375547856689279
+29_signature_ssGSEA	Tfh	0.370706632844554
+28_cell_ssGSEA	Type 2 T helper cell	-0.344330524366731
+28_cell_ssGSEA	Myeloid derived suppressor cell	0.314026416143184
+28_cell_ssGSEA	Mast cell	0.299154604971742
+28_cell_ssGSEA	CD56bright natural killer cell	0.280014228550832
+29_signature_ssGSEA	T helper cells	0.274349885042272
+29_signature_ssGSEA	aDCs	-0.257093818492653
+29_signature_ssGSEA	B cells	-0.238889929580846
+28_cell_ssGSEA	Regulatory T cell	0.234639217646108
+28_cell_ssGSEA	Natural killer cell	0.224018659418942
+28_cell_ssGSEA	CD56dim natural killer cell	-0.199263145010168
+29_signature_ssGSEA	HLA	0.186372510764399
+29_signature_ssGSEA	MHC class I	-0.186293252867181
+28_cell_ssGSEA	Central memory CD4 T cell	0.177699586871592
+29_signature_ssGSEA	NK cells	-0.151482180661413
+28_cell_ssGSEA	Activated CD4 T cell	-0.1172501567237
+29_signature_ssGSEA	iDCs	0.109290283401084
+29_signature_ssGSEA	Th1 cells	-0.107464646717391
+29_signature_ssGSEA	TIL	0.0973293740452027
+29_signature_ssGSEA	T cell co-stimulation	0.092073195885352
+28_cell_ssGSEA	Gamma delta T cell	0.0793589307487504
+28_cell_ssGSEA	Type 1 T helper cell	0.0775952396570811
+28_cell_ssGSEA	Eosinophil	0.0756083821312665
+28_cell_ssGSEA	Natural killer T cell	0.0681695009930906
+29_signature_ssGSEA	Th2 cells	0.0671380663101865
+28_cell_ssGSEA	Effector memeory CD8 T cell	0.066874324160742
+29_signature_ssGSEA	Inflammation-promoting	0.0571845728425385
+28_cell_ssGSEA	Activated B cell	-0.0419175542040837
+29_signature_ssGSEA	Parainflammation	-0.0382184014926453
+29_signature_ssGSEA	APC co stimulation	-0.0285045752500309
+28_cell_ssGSEA	Activated CD8 T cell	0.02807447266786
+29_signature_ssGSEA	Cytolytic activity	-0.0168598859687148
+28_cell_ssGSEA	Effector memeory CD4 T cell	-0.013572712019947
+29_signature_ssGSEA	Type I IFN Reponse	-0.0133487340714958
+29_signature_ssGSEA	CD8+ T cells	-0.00687217783048543
+29_signature_ssGSEA	T cell co-inhibition	0.00344203792882614
+29_signature_ssGSEA	Check-point	-0.00171540599046335

@@ -1,0 +1,20 @@
+item	value
+WBM samples	867
+WBM patients	436
+pointgroup:A_BeforeTreatment	354
+pointgroup:B_PostTreatmentPreTransplant	245
+pointgroup:C_PostTransplantPreConsolidation	62
+pointgroup:D_PostTransplantPreMaintenance	7
+pointgroup:E_PostTransplantNoMaintenance	14
+pointgroup:F_PostConsolidationPreMaintenance	41
+pointgroup:G_PostConsolidationNoMaintenance	10
+pointgroup:H_PostStartMaintenance	134
+baseline samples	354
+baseline patients	354
+baseline OS events	153
+baseline PFS events	190
+baseline with CIBERSORT	326
+baseline paired CD138+ (TTLL12 group)	326
+baseline paired Low	204
+baseline paired High	122
+GSE136337 CD138+ baseline samples	426

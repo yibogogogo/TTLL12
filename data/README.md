@@ -71,6 +71,19 @@ this repository. Curated derived tables under `data/curated/` are committed
 | `data/curated/immune_cohort_audit.tsv` | Old 794 vs corrected baseline 326 cohort counts |
 | `data/curated/immune_old_all794_cibersort_stats.tsv` | Old all-794 CIBERSORT stats for comparison |
 | `data/curated/immune_old_all794_ssgsea29_stats.tsv` | Old all-794 ssGSEA29 stats for comparison |
+| `data/curated/wbm_samples.tsv` | All 867 GSE136324 WBM samples with metadata/outcomes/TTLL12 group |
+| `data/curated/wbm_baseline_samples.tsv` | 354 baseline WBM samples |
+| `data/curated/wbm_cohort_summary.tsv` | WBM cohort/timepoint/outcome counts |
+| `data/curated/wbm_scores28_ssgsea_z.tsv` | 867 x 28 cell-type ssGSEA scores (baseline SD units) |
+| `data/curated/wbm_scores28_meanz_z.tsv` | 867 x 28 marker mean-z scores |
+| `data/curated/wbm_scores28_rankmean_z.tsv` | 867 x 28 marker rank-mean scores |
+| `data/curated/wbm_scores29_ssgsea_z.tsv` | 867 x 29 immune signature ssGSEA scores |
+| `data/curated/wbm_scores29_meanz_z.tsv` | 867 x 29 signature mean-z scores |
+| `data/curated/wbm_cibersort_scores.tsv` | Old CIBERSORT LM22 result incl. QC columns |
+| `data/curated/wbm_method_validation.tsv` | Per-feature correlation across scoring methods / old GSVA |
+| `data/curated/wbm_cibersort_qc_summary.tsv` | CIBERSORT correlation/RMSE summary |
+| `data/curated/wbm_cibersort_vs_marker.tsv` | Selected CIBERSORT-vs-marker concordance |
+| `data/curated/wbm_type17_marker_expr_z.tsv` | 354 x 25 Type17 marker-gene z-scores for leave-one-out |
 
 The curated GEP table is derived data (multi-gene rows split, duplicate
 symbols averaged, MM restricted to the 414-sample set after excluding the

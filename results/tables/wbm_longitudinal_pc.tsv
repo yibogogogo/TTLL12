@@ -1,0 +1,4 @@
+measure	n	median_baseline	median_post	median_diff	p
+pcscore	189	12.1752	11.4901	-0.3307	1.16497496387922e-10
+pcflow	173	10	10	0	1
+pc_combest	169	45	45	0	1

@@ -1,0 +1,49 @@
+section	metric	method	endpoint	value	note
+clinical_association	p	ssGSEA	TTLL12_group	0.1088	
+clinical_association	p	ssGSEA	iss_f	1.617e-05	
+clinical_association	p	ssGSEA	gep_bin	1.157e-06	
+clinical_association	p	ssGSEA	cluster_f	0.006912	
+clinical_association	p	ssGSEA	site_f	2.304e-07	
+site	MIRT_OS_HR	ssGSEA	OS	0.694/2.39e-05	HR/p
+site	Signal_OS_HR	ssGSEA	OS	0.895/0.581	HR/p
+site	MIRT_PFS_HR	ssGSEA	PFS	0.699/5.89e-06	HR/p
+site	Signal_PFS_HR	ssGSEA	PFS	0.893/0.507	HR/p
+site	interaction_p	ssGSEA	OS	0.2211	
+site	interaction_p	ssGSEA	PFS	0.1641	
+split_half	median_train_HR	ssGSEA	OS	0.744	
+split_half	direction_concordant_pct	ssGSEA	OS	100	
+split_half	both_p_lt_0.05_pct	ssGSEA	OS	69.5	
+split_half	median_test_p	ssGSEA	OS	0.00666	
+split_half	median_train_HR	ssGSEA	PFS	0.727	
+split_half	direction_concordant_pct	ssGSEA	PFS	100	
+split_half	both_p_lt_0.05_pct	ssGSEA	PFS	92	
+split_half	median_test_p	ssGSEA	PFS	0.00239	
+split_half	median_train_HR	mean_z	OS	0.767	
+split_half	direction_concordant_pct	mean_z	OS	100	
+split_half	both_p_lt_0.05_pct	mean_z	OS	17	
+split_half	median_test_p	mean_z	OS	0.0387	
+split_half	median_train_HR	mean_z	PFS	0.757	
+split_half	direction_concordant_pct	mean_z	PFS	100	
+split_half	both_p_lt_0.05_pct	mean_z	PFS	55.5	
+split_half	median_test_p	mean_z	PFS	0.0142	
+split_half	median_train_HR	rankmean	OS	0.722	
+split_half	direction_concordant_pct	rankmean	OS	100	
+split_half	both_p_lt_0.05_pct	rankmean	OS	69.5	
+split_half	median_test_p	rankmean	OS	0.0089	
+split_half	median_train_HR	rankmean	PFS	0.728	
+split_half	direction_concordant_pct	rankmean	PFS	100	
+split_half	both_p_lt_0.05_pct	rankmean	PFS	88.5	
+split_half	median_test_p	rankmean	PFS	0.00327	
+bootstrap	adjusted_HR_95CI	ssGSEA	OS	0.745 / 0.629-0.863	median / 95% CI
+bootstrap	adjusted_HR_95CI	ssGSEA	PFS	0.769 / 0.639-0.879	median / 95% CI
+PH	cox_zph_p	ssGSEA	OS	0.77	
+PH	cox_zph_p	ssGSEA	PFS	0.818	
+KM	tertile_logrank_p	ssGSEA	OS	0.0484	
+KM	low_vs_high_logrank_p	ssGSEA	OS	0.0132	
+KM	tertile_logrank_p	ssGSEA	PFS	0.0161	
+KM	low_vs_high_logrank_p	ssGSEA	PFS	0.0026	
+TTLL12	Wilcoxon_p	ssGSEA	TTLL12_group	0.1088	
+leave_one_out	OS_HR_range	mean_z	OS	0.758-0.783	
+leave_one_out	OS_p_range	mean_z	OS	0.00181-0.0058	
+leave_one_out	PFS_HR_range	mean_z	PFS	0.74-0.771	
+leave_one_out	PFS_p_range	mean_z	PFS	0.000206-0.00124	

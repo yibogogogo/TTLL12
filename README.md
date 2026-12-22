@@ -64,6 +64,23 @@ Boxplots (Welch two-sample t-test on log2 expression, stars: ** p < 0.01):
   difference (min FDR 0.664 / 0.631 / 0.413); CIBERSORT fit is modest
   (median correlation 0.337). Details in
   `docs/methods_immune_baseline.md`.
+- WBM microenvironment multi-method analysis (GSE136324: 867 WBM samples,
+  436 patients, 8 time points; **354 baseline samples/354 patients**;
+  baseline 153 OS / 190 PFS events): 28-cell and 29-signature scores were
+  computed by ssGSEA (validated r=1.000 against old GSVA scores), mean-z and
+  rank-mean; CIBERSORT LM22 was compared as an orthogonal method. Scores are
+  strongly confounded by **plasma-cell content** (e.g., Macrophage rho -0.72,
+  Neutrophil -0.69, Type17 -0.44 vs `pcscorebiopsy`) and **site/batch**
+  (many FDR<0.05); CIBERSORT (median corr 0.337) is discordant with marker
+  scores. TTLL12 High/Low shows **0 FDR-significant** features in every
+  method. The strongest survival candidate is the 25-gene **Type 17 T-helper
+  marker score**: ssGSEA OS HR 0.740 (0.632-0.867, FDR=0.0051), PFS HR 0.730
+  (0.634-0.841, FDR=3.5e-4); mean-z and rank-mean concordant; robust to PC
+  score/ISS/age/sex/site and flow PC% adjustment, split-half, bootstrap and
+  leave-one-gene-out; no TTLL12-group difference. Its markers correlate more
+  with myeloid scores than lymphoid scores, so this is a Type17-associated
+  marker program, not direct Th17 abundance. Details in
+  `docs/methods_wbm_microenv.md`.
 
 ## Pipeline
 
@@ -134,6 +151,17 @@ Everything was re-implemented as a small, reproducible R pipeline:
       WBM samples; writes CIBERSORT, ssGSEA29, marker28 and audit tables.
 22. **`scripts/22_plot_immune_baseline.R`**
     - Draws baseline CIBERSORT, ssGSEA29 and marker28 figures.
+23. **`scripts/23_build_wbm_microenv_scores.R`**
+    - Builds baseline-standardized 28-cell/29-signature scores (ssGSEA,
+      mean-z, rank-mean) and CIBERSORT table for all 867 WBM samples;
+      validates ssGSEA against old GSVA and exports method concordance.
+24. **`scripts/24_analyze_wbm_microenv.R`**
+    - Plasma/clinical associations, univariate Cox, Type17 adjusted
+      models/validation (split-half, bootstrap, site, leave-one-gene-out),
+      longitudinal A->B analysis.
+25. **`scripts/25_plot_wbm_microenv.R`**
+    - Type17 forest/KM/method scatter, method concordance and longitudinal
+      change figures.
 
 The processed matrix (17,804 × 176) and the 11,902-gene limma result match
 the original local analysis to floating-point precision
@@ -147,7 +175,8 @@ See `docs/methods_gse39754.md`, `docs/methods_boxplot_gse39754_gep.md`,
 `docs/methods_mime1_gse24080.md`, and
 `docs/methods_heatmap_gse39754_selected_genes.md`, and
 `docs/methods_survival_ttll12.md`, `docs/methods_gsva_ttll12.md`, and
-`docs/methods_wgcna_mmrf.md`, and `docs/methods_immune_baseline.md`
+`docs/methods_wgcna_mmrf.md`, `docs/methods_immune_baseline.md`, and
+`docs/methods_wbm_microenv.md`
 for details and `data/README.md` for inputs.
 
 ## Repository layout
@@ -157,7 +186,8 @@ scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano; 04 GEP -> 05/06 bo
             07 Venn DEGs vs AAGs; 08 Mime1 re-run (optional) -> 09 Mime1 figure;
             10 GSE39754 selected-gene heatmap; 11 survival data -> 12 survival curves;
             13 GSVA data -> 14 GSVA pathway bar plot; 15 WGCNA data -> 16-20 WGCNA figures;
-            21 immune baseline data -> 22 immune baseline figures)
+            21 immune baseline data -> 22 immune baseline figures;
+            23 WBM scores -> 24 WBM analysis -> 25 WBM figures)
 docs/       methods notes
 data/       raw/processed git-ignored; curated/ derived tables committed
 results/
@@ -230,6 +260,9 @@ Rscript scripts/19_plot_wgcna_mmrf_go.R .
 Rscript scripts/20_plot_wgcna_mmrf_ppi_network.R .
 Rscript scripts/21_prepare_immune_baseline.R .
 Rscript scripts/22_plot_immune_baseline.R .
+Rscript scripts/23_build_wbm_microenv_scores.R .
+Rscript scripts/24_analyze_wbm_microenv.R .
+Rscript scripts/25_plot_wbm_microenv.R .
 ```
 
 `scripts/01_prepare_gse39754.R` downloads the GSE39754 series matrix through
@@ -274,6 +307,17 @@ Rscript scripts/22_plot_immune_baseline.R .
 | `results/figures/immune_baseline_cibersort.*` | CIBERSORT LM22 baseline paired WBM (n=326) |
 | `results/figures/immune_baseline_ssgsea29.*` | 29 ssGSEA immune signatures baseline paired WBM |
 | `results/figures/immune_baseline_marker28.*` | Exploratory 28-cell marker score baseline paired WBM |
+| `results/tables/wbm_assoc_plasma.tsv` | WBM score vs plasma-cell content correlations |
+| `results/tables/wbm_assoc_clinical.tsv` | WBM score vs TTLL12/ISS/GEP/TC/site/batch tests |
+| `results/tables/wbm_cox_univariate.tsv` | WBM score univariate Cox (OS/PFS) across methods |
+| `results/tables/wbm_type17_models.tsv` | Type17 adjusted Cox models |
+| `results/tables/wbm_type17_validation.tsv` | Type17 split-half/site/bootstrap/PH/KM metrics |
+| `results/tables/wbm_longitudinal_A_to_B.tsv` | Paired baseline->post-induction score changes |
+| `results/figures/wbm_type17_forest.*` | Type17 cross-method/cross-adjustment forest |
+| `results/figures/wbm_type17_km_os.*` / `_pfs.*` | Type17 tertile KM curves |
+| `results/figures/wbm_type17_method_scatter.*` | Type17 score agreement across methods |
+| `results/figures/wbm_method_concordance.*` | Scoring method and CIBERSORT concordance |
+| `results/figures/wbm_longitudinal_top28.*` / `_top29.*` | Top treatment-induced changes |
 
 ## Notes and limitations
 

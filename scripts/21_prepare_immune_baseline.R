@@ -43,7 +43,12 @@ e <- new.env()
 suppressWarnings(load(file.path(raw_dir, ".RData"), envir = e))
 
 getcol <- function(pd, nm) {
-  i <- grep(nm, colnames(pd), fixed = TRUE)
+  cand <- c(paste0(nm, ":ch1"), nm)
+  for (cc in cand) {
+    if (cc %in% colnames(pd)) return(as.character(pd[[cc]]))
+  }
+  i <- grep(paste0("^", nm, "[:.]"), colnames(pd))
+  if (!length(i)) i <- grep(nm, colnames(pd), fixed = TRUE)
   if (!length(i)) return(rep(NA_character_, nrow(pd)))
   as.character(pd[[i[1]]])
 }
