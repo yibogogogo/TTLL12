@@ -1,0 +1,21 @@
+# Raw / downloaded data (never committed)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Local R library and R session files
+.Rlib/
+.Rproj.user/
+.RData
+.Rhistory
+.Rapp.history
+
+# Logs / temporary files
+env/*.log
+env/Makevars
+*.tmp
+
+# macOS metadata
+.DS_Store
+._*
