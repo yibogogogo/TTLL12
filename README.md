@@ -28,6 +28,9 @@ Boxplots (Welch two-sample t-test on log2 expression, stars: ** p < 0.01):
 - GEP disease stages vs MM: HD ** (p = 0.0018), MGUS *** (p = 8.78e-4),
   SMM * (p = 0.0351); MM group = 414 MM samples after excluding the
   145-sample MY group (see `docs/methods_boxplot_gep_stage.md`)
+- Venn (GSE39754 DEGs vs AAGs): 337 DEGs only, **65 overlapping**
+  (including TTLL12), 3,219 AAGs only (9.3% / 1.8% / 88.9% of the 3,621
+  gene union)
 
 ## Pipeline
 
@@ -60,6 +63,9 @@ Everything was re-implemented as a small, reproducible R pipeline:
    - Four-stage GEP boxplot: HD (22), MGUS (44), SMM (12), MM (414),
      with brackets vs MM.
    - Statistics exported to `results/tables/ttll12_gep_stage_stats.tsv`.
+7. **`scripts/07_venn_deg_aag.R`**
+   - Venn diagram of the 402 GSE39754 DEGs (lfc2 set) and 3,284 AAGs.
+   - Counts exported to `results/tables/venn_gse39754_deg_aag_counts.tsv`.
 
 The processed matrix (17,804 × 176) and the 11,902-gene limma result match
 the original local analysis to floating-point precision
@@ -68,13 +74,15 @@ The reconstructed GEP matrix (21,205 × 492) matches the original merged
 matrix to < 2e-11, and the TTLL12 vector matches the original log2 vector
 to < 6e-8.
 
-See `docs/methods_gse39754.md`, `docs/methods_boxplot_gse39754_gep.md`, and
-`docs/methods_boxplot_gep_stage.md` for details and `data/README.md` for inputs.
+See `docs/methods_gse39754.md`, `docs/methods_boxplot_gse39754_gep.md`,
+`docs/methods_boxplot_gep_stage.md`, and `docs/methods_venn_deg_aag.md`
+for details and `data/README.md` for inputs.
 
 ## Repository layout
 
 ```
-scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano; 04 GEP -> 05/06 boxplots)
+scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano; 04 GEP -> 05/06 boxplots;
+            07 Venn DEGs vs AAGs)
 docs/       methods notes
 data/       raw/processed git-ignored; curated/ derived tables committed
 results/
@@ -120,6 +128,7 @@ Rscript scripts/03_volcano_gse39754.R .
 Rscript scripts/04_prepare_gep.R .
 Rscript scripts/05_boxplot_ttll12_gse39754_gep.R .
 Rscript scripts/06_boxplot_gep_stage.R .
+Rscript scripts/07_venn_deg_aag.R .
 ```
 
 `scripts/01_prepare_gse39754.R` downloads the GSE39754 series matrix through
@@ -142,6 +151,9 @@ Rscript scripts/06_boxplot_gep_stage.R .
 | `results/figures/ttll12_boxplot_gse39754_gep.png` | two-panel boxplot (300 dpi) |
 | `results/figures/ttll12_boxplot_gep_stage.pdf` | GEP disease-stage boxplot (vector) |
 | `results/figures/ttll12_boxplot_gep_stage.png` | GEP disease-stage boxplot (300 dpi) |
+| `results/tables/venn_gse39754_deg_aag_counts.tsv` | Venn region counts and percentages |
+| `results/figures/venn_gse39754_deg_aag.pdf` | DEG/AAG Venn diagram (vector) |
+| `results/figures/venn_gse39754_deg_aag.png` | DEG/AAG Venn diagram (300 dpi) |
 
 ## Notes and limitations
 

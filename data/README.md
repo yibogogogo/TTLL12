@@ -33,11 +33,18 @@ this repository. Curated derived tables under `data/curated/` are committed
 | File | Description |
 |---|---|
 | `data/curated/gep_ttll12_expression.tsv` | 492 GEP samples: `sample_id`, `group` (HD/MGUS/SMM/MM), `ttll12_intensity` (linear), `ttll12_log2` (`log2(intensity + 1)`) |
+| `data/curated/aag_gene_set.tsv` | 3,284 amino-acid-related genes (AAGs), column `gene` |
+| `data/curated/gse39754_deg_lfc2.tsv` | 402 GSE39754 DEGs from the original lfc2 set, with limma statistics |
+| `data/curated/gse39754_aag_deg_overlap.tsv` | 65 DEGs overlapping AAGs, with limma statistics |
 
 The curated GEP table is derived data (multi-gene rows split, duplicate
 symbols averaged, MM restricted to the 414-sample set after excluding the
 145-sample MY group). Raw GEP full-expression matrices, the GSE39754 series
 matrix, and the GPL5175 annotation file are not committed.
+
+Venn inputs and provenance are documented in
+`docs/methods_venn_deg_aag.md` (AAGs = 3,284 genes from the original
+`fullgenelist.Rdata`; the 402 DEGs match the original lfc2 result).
 
 ## Generated (ignored by git)
 

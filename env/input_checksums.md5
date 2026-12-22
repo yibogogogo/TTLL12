@@ -3,3 +3,6 @@ b75fd6dc29fac960df859f5b57689231  GPL5175-3188.txt
 78bee64deb30073303d0e14151b3a2e6  GEP.HD.MGUS.SMfullexpr.csv
 d2636694508e44e5e681b07a55b4cc4e  MM除去MY组fullexpr.csv
 7330b549bf371d5c3bad450abae0f0e8  GEP.HD.MGUS.SMM.MM.TTLL12.xlsx
+148c3cc6f413210c975bff6dd1d651d8  expression/allDiff_pair39754_lfc2_0.05.Rdata
+90a3b636589d7ea7d3615e58b4729d9e  expression/fullgenelist.Rdata
+ed16648f72c9841ff5af52974e46a6c7  machine_learning/genelist.Rdata
