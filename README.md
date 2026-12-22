@@ -37,6 +37,8 @@ Boxplots (Welch two-sample t-test on log2 expression, stars: ** p < 0.01):
   methods (BIRC3, PPA1, SUMO1). The 9-gene figure corresponds to
   `res.feature.all` (GSE24080), not GSE136337 (whose saved result has only
   4 genes).
+- GSE39754 heatmap of the same 9 genes (row z-score, CON vs MM annotation)
+  reproduces the original pheatmap style (blue-white-red, no clustering).
 
 ## Pipeline
 
@@ -81,6 +83,9 @@ Everything was re-implemented as a small, reproducible R pipeline:
    - Reproduces the combined figure: UpSet plot of the 18 ML methods
      (left) + frequency of top 9 selected genes (right).
    - Statistics exported to `results/tables/mime1_gse24080_*.tsv`.
+10. **`scripts/10_heatmap_gse39754_selected_genes.R`**
+    - pheatmap of the 9 selected genes across GSE39754 (CON vs MM),
+      row-scaled, blue-white-red, no clustering.
 
 The processed matrix (17,804 × 176) and the 11,902-gene limma result match
 the original local analysis to floating-point precision
@@ -91,14 +96,16 @@ to < 6e-8.
 
 See `docs/methods_gse39754.md`, `docs/methods_boxplot_gse39754_gep.md`,
 `docs/methods_boxplot_gep_stage.md`, `docs/methods_venn_deg_aag.md`, and
-`docs/methods_mime1_gse24080.md`
+`docs/methods_mime1_gse24080.md`, and
+`docs/methods_heatmap_gse39754_selected_genes.md`
 for details and `data/README.md` for inputs.
 
 ## Repository layout
 
 ```
 scripts/    R pipeline (01 prepare -> 02 limma -> 03 volcano; 04 GEP -> 05/06 boxplots;
-            07 Venn DEGs vs AAGs; 08 Mime1 re-run (optional) -> 09 Mime1 figure)
+            07 Venn DEGs vs AAGs; 08 Mime1 re-run (optional) -> 09 Mime1 figure;
+            10 GSE39754 selected-gene heatmap)
 docs/       methods notes
 data/       raw/processed git-ignored; curated/ derived tables committed
 results/
@@ -118,6 +125,7 @@ R (>= 4.2) with:
 - `stringr`
 - `ggplot2`, `ggrepel`, `dplyr`
 - `ggvenn` (Venn figure), `UpSetR`, `DOSE`, `patchwork`, `png` (Mime1 figure)
+- `pheatmap` (GSE39754 heatmap)
 - `Mime1` (optional, only for `scripts/08_mime1_gse24080_screen.R`)
 
 Example installation:
@@ -149,6 +157,7 @@ Rscript scripts/05_boxplot_ttll12_gse39754_gep.R .
 Rscript scripts/06_boxplot_gep_stage.R .
 Rscript scripts/07_venn_deg_aag.R .
 Rscript scripts/09_plot_mime1_gse24080.R .
+Rscript scripts/10_heatmap_gse39754_selected_genes.R .
 ```
 
 `scripts/01_prepare_gse39754.R` downloads the GSE39754 series matrix through
@@ -178,6 +187,8 @@ Rscript scripts/09_plot_mime1_gse24080.R .
 | `results/tables/mime1_gse24080_pattern_summary.tsv` | shared-selection patterns (6 genes × 18 methods; 3 × 16) |
 | `results/figures/mime1_gse24080_feature_selection.pdf` | Mime1 feature-selection figure |
 | `results/figures/mime1_gse24080_feature_selection.png` | Mime1 feature-selection figure (300 dpi) |
+| `results/figures/gse39754_selected_genes_heatmap.pdf` | 9-gene GSE39754 heatmap (vector) |
+| `results/figures/gse39754_selected_genes_heatmap.png` | 9-gene GSE39754 heatmap (300 dpi) |
 
 ## Notes and limitations
 
